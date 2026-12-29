@@ -1,70 +1,31 @@
-# Carson-dev.com
+# carson-dev.com
 
-## Project Overview
+My personal site, [carson-dev.com](https://carson-dev.com). It's a static [Astro](https://astro.build) site styled with Tailwind, hosted on S3 and CloudFront.
 
-[carson-dev.com](https://carson-dev.com) serves as a showcase of my projects and professional experience. This portfolio is built with React/Vite and attempts best practices in cloud infrastructure and continuous deployment.
+The contribution graph and repo list come from the GitHub API when the site is built. A daily build keeps them current.
 
-### Key Features
+## Development
 
-- **Modern Stack**: Built with TypeScript, React, and Vite.
-- **Infrastructure as Code**: All AWS infrastructure is managed using Terraform and OpenTofu.
-- **CI/CD**: Utilizes GitHub Actions for automated builds and deployments.
-- **Cloud-Native**: Deployed on AWS, with S3, CloudFront, and Route 53.
+You need Node 24, pnpm 12 and the GitHub CLI, signed in with `gh auth login`. You can set `GITHUB_TOKEN` instead of using the CLI.
 
-## Technology Stack
+```bash
+pnpm install
 
-- **Frontend**: React with TypeScript
-- **Build Tool**: Vite
-- **Runtime**: Node.js 20
-- **Infrastructure**: Terraform & OpenTofu
-- **CI/CD**: GitHub Actions
-- **Cloud Provider**: AWS
+# Start the dev server
+pnpm dev
 
-## Getting Started
+# Format and lint, applying safe fixes
+pnpm check
 
-### Prerequisites
+# Typecheck and build
+pnpm build
+```
 
-- Node.js 20
-- npm
-- AWS CLI configured with your credentials
-- Terraform or OpenTofu installed
-
-### Local Development
-
-1. Install dependencies:
-
-    ```
-    npm install
-    ```
-
-2. Run the development server:
-
-    ```
-    npm run dev
-    ```
-
-3. Run linter:
-
-    ```
-    npm run lint
-    ```
-
-4. Build for production:
-
-    ```
-    npm run build
-    ```
+Page content lives in `src/data`.
 
 ## Deployment
 
-### Automated Deployment
-
-The project uses GitHub Actions for CI/CD. On every push to the `main` branch:
-
-1. The UI is automatically built.
-2. The build artifacts are deployed to AWS S3.
-
-**Note**: The pipeline requires the `AWS_ACCESS_ROLE` environment variable to be set for AWS authentication.
+GitHub Actions deploys to S3 on every push to `main` and once a day.
 
 ### Infrastructure Management
 
@@ -85,6 +46,7 @@ To manage infrastructure:
     ```
 
 3. Apply changes:
+
     ```
     tofu apply
     ```

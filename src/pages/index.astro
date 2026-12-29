@@ -1,0 +1,615 @@
+---
+import { Image } from 'astro:assets';
+
+import bidforge from '@/assets/bidforge.webp';
+import carson from '@/assets/carson-cutout.png';
+import { projects } from '@/data/projects';
+import { site } from '@/data/site';
+import { earlierJobs, felux } from '@/data/work';
+import FeluxLogo from '@/icons/felux.svg';
+import Base from '@/layouts/Base.astro';
+import { getGitHub } from '@/lib/github';
+
+const { total, weeks, repos } = await getGitHub();
+const days = weeks.flat();
+const analog = projects.find((project) => project.name === 'Analog');
+const forge = projects.find((project) => project.name === 'BidForge');
+
+// The long diagonal shadow behind the name, one step at a time.
+const extrude = Array.from(
+    { length: 90 },
+    (_, i) => `${-(i + 1) * 0.01}em ${(i + 1) * 0.01}em 0 #14130f`,
+).join(',');
+
+const ticker = [
+    'Founding engineer at Felux',
+    'TypeScript',
+    'Postgres',
+    'AWS',
+    'Graphic design',
+    'Music',
+];
+const spark =
+    'M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z';
+---
+
+<Base>
+    <div class="poster">
+        <nav class="nav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#projects">Projects</a>
+            <a href={site.github}>GitHub</a>
+            <a href={site.linkedin}>LinkedIn</a>
+            <a href={`mailto:${site.email}`}>Email</a>
+        </nav>
+
+        <header class="hero">
+            <h1 style={`text-shadow:${extrude}`}>
+                Carson
+                <br />
+                Tollison
+            </h1>
+            <div class="portrait">
+                <svg
+                    class="spark corner"
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                >
+                    <path d={spark}></path>
+                </svg>
+                <svg
+                    class="burst"
+                    viewBox="-100 -100 200 200"
+                    aria-hidden="true"
+                >
+                    <polygon
+                        points={Array.from({ length: 36 }, (_, i) => {
+                            const radius = i % 2 ? 76 : 97;
+                            const angle = (i * Math.PI) / 18;
+                            return `${(Math.cos(angle) * radius).toFixed(1)},${(Math.sin(angle) * radius).toFixed(1)}`;
+                        }).join(' ')}
+                    ></polygon>
+                </svg>
+                <Image
+                    src={carson}
+                    alt="Carson smiling, in a red shirt"
+                    width={900}
+                    loading="eager"
+                />
+            </div>
+            <div class="intro">
+                <p>
+                    I’m a founding engineer at Felux, where I build software for
+                    the steel industry. I rewrote our entire codebase, and I
+                    work directly with the customers who use it.
+                </p>
+                <a class="pill" href={`mailto:${site.email}`}>
+                    Send me an email
+                </a>
+            </div>
+        </header>
+    </div>
+
+    <div class="ticker">
+        <p class="sr-only">{ticker.join(', ')}</p>
+        <div class="track" aria-hidden="true">
+            {[0, 1, 2, 3].map(() => (
+                <span>
+                    {ticker.map((item) => (
+                        <>
+                            {item}
+                            <svg class="spark" viewBox="0 0 100 100">
+                                <path d={spark} />
+                            </svg>
+                        </>
+                    ))}
+                </span>
+            ))}
+        </div>
+    </div>
+
+    <section class="paper" id="work">
+        <div class="poster">
+            <h2>Work</h2>
+            <article class="felux">
+                <div class="felux-head">
+                    <FeluxLogo class="logo" role="img" aria-label="Felux" />
+                    <p class="big">I rewrote the whole thing.</p>
+                    <p>Founding engineer, {felux.dates}</p>
+                </div>
+                <dl>
+                    {felux.points.map((point) => (
+                        <div>
+                            <dt>{point.title}</dt>
+                            <dd>{point.body}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </article>
+            <div class="jobs">
+                {earlierJobs.map((job) => (
+                    <article>
+                        <h3>{job.company}</h3>
+                        <p class="role">
+                            {job.role}, {job.dates}
+                        </p>
+                        <ul>
+                            {job.points.map((point) => (
+                                <li>{point}</li>
+                            ))}
+                        </ul>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="poster">
+            <h2>Projects</h2>
+            <div class="project-grid">
+                {analog && (
+                    <article class="analog">
+                        <svg
+                            class="spark corner"
+                            viewBox="0 0 100 100"
+                            aria-hidden="true"
+                        >
+                            <path d={spark} />
+                        </svg>
+                        <h3>Analog</h3>
+                        <p class="big">{analog.summary}</p>
+                        <p>{analog.details}</p>
+                        <div class="links">
+                            {analog.links.map((link) => (
+                                <a class="pill" href={link.href}>
+                                    {link.label}
+                                </a>
+                            ))}
+                        </div>
+                    </article>
+                )}
+                {forge && (
+                    <article class="forge">
+                        <Image src={bidforge} alt={forge.image?.alt ?? ''} />
+                        <div>
+                            <h3>BidForge</h3>
+                            <p class="big">{forge.summary}</p>
+                            <p>{forge.details}</p>
+                        </div>
+                    </article>
+                )}
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="poster label">
+            <div>
+                <p class="count">{total.toLocaleString('en-US')}</p>
+                <p>
+                    GitHub contributions in the past year. Each bar is a day,
+                    and busier days are thicker.
+                </p>
+            </div>
+            <div class="barcode" aria-hidden="true">
+                {days.map((day, i) => (
+                    <i
+                        class:list={{ old: i < days.length - 120 }}
+                        style={`flex-grow:${[0.25, 1, 2, 3.2, 5][day.contributionLevel]}`}
+                    />
+                ))}
+            </div>
+            <p class="repos">
+                Lately I’ve been working on{' '}
+                {repos.slice(0, 3).map((repo, i) => (
+                    <>
+                        {i > 0 && (i === 2 ? ' and ' : ', ')}
+                        <a href={repo.url}>{repo.name}</a>
+                    </>
+                ))}
+                .
+            </p>
+        </div>
+    </footer>
+</Base>
+
+<style>
+    .poster {
+        max-width: 78rem;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 4vw, 3rem);
+    }
+    h1,
+    h2,
+    h3,
+    .big,
+    .count {
+        font-family: var(--font-unbounded);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+    h2 {
+        width: fit-content;
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
+        font-weight: 900;
+        margin-bottom: 1.75rem;
+        padding: 0.5rem 1.75rem 0.6rem;
+        border: 3px solid var(--ink);
+        border-radius: 99px;
+        background: var(--cream);
+    }
+    h3 {
+        font-size: 1.75rem;
+        font-weight: 900;
+    }
+    .big {
+        font-size: 1.3rem;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 1.25rem;
+        margin-top: 1.25rem;
+        padding: 0.7rem 1.4rem;
+        border: 3px solid var(--ink);
+        border-radius: 20px 0 20px 0;
+        background: var(--cream);
+        font-weight: 700;
+    }
+    .nav a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 4px;
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 0 2rem;
+        padding: 3rem 0 3.5rem;
+    }
+    h1 {
+        position: relative;
+        z-index: 1;
+        grid-column: 1;
+        padding-left: 0.35em;
+        font-size: clamp(2.9rem, 8.2vw, 7rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        color: var(--cream);
+    }
+    .portrait {
+        position: relative;
+        grid-column: 2;
+        grid-row: 1 / 3;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        min-height: 30rem;
+        border: 3px solid var(--ink);
+        border-radius: 0 48px 0 48px;
+        background: var(--cream);
+    }
+    .portrait img {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-bottom-left-radius: 44px;
+        filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+            drop-shadow(0 -3px 0 #fff);
+    }
+    .burst {
+        position: absolute;
+        left: 5%;
+        bottom: 9%;
+        width: 90%;
+        fill: var(--orange);
+        stroke: var(--ink);
+        stroke-width: 1.4;
+    }
+    .spark {
+        fill: var(--cream);
+        stroke: var(--ink);
+        stroke-width: 5;
+        overflow: visible;
+    }
+    .corner {
+        position: absolute;
+        z-index: 2;
+        top: -1.9rem;
+        left: -1.9rem;
+        width: 3.6rem;
+    }
+    .intro {
+        position: relative;
+        z-index: 2;
+        align-self: end;
+        margin-top: 8rem;
+        max-width: 34rem;
+        padding: 1.5rem;
+        border: 3px solid var(--ink);
+        background: var(--cream);
+        font-size: 1.2rem;
+    }
+    .pill {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.55rem 1.25rem;
+        border: 3px solid var(--ink);
+        border-radius: 16px;
+        background: var(--lemon);
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 1.0625rem;
+        box-shadow: 4px 4px 0 var(--ink);
+        transition:
+            transform 0.1s,
+            box-shadow 0.1s;
+    }
+    .pill:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--ink);
+    }
+    .pill:active {
+        transform: translate(4px, 4px);
+        box-shadow: none;
+    }
+
+    .ticker {
+        overflow: hidden;
+        border-block: 3px solid var(--ink);
+        background: var(--lemon);
+        font-weight: 700;
+    }
+    .track {
+        display: flex;
+        width: max-content;
+        animation: slide 50s linear infinite;
+    }
+    .track span {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        padding-block: 0.5rem;
+    }
+    .track .spark {
+        width: 1.1rem;
+        margin: 0 1.4rem;
+        fill: var(--orange);
+    }
+    .ticker:hover .track {
+        animation-play-state: paused;
+    }
+    @keyframes slide {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    @media (prefers-reduced-motion) {
+        .track {
+            animation: none;
+        }
+    }
+
+    .paper {
+        padding: 4rem 0;
+        background:
+            linear-gradient(#cfe5cd 2px, transparent 2px) 0 0 / 28px 28px,
+            linear-gradient(90deg, #cfe5cd 2px, #fbfaf3 2px) 0 0 / 28px 28px;
+    }
+    .felux {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        border: 3px solid var(--ink);
+        border-radius: 0 40px 0 0;
+        overflow: hidden;
+        background: var(--cream);
+    }
+    .felux-head {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 2rem;
+        border-right: 3px solid var(--ink);
+        background: var(--orange);
+    }
+    .felux-head .big {
+        font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+        font-weight: 900;
+        line-height: 1.05;
+    }
+    .felux-head p:last-child {
+        margin-top: auto;
+        font-weight: 600;
+    }
+    .logo {
+        width: 9rem;
+        height: auto;
+    }
+    dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.75rem;
+        padding: 2rem;
+    }
+    dt {
+        font-size: 1.15rem;
+        font-weight: 800;
+    }
+    .jobs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 3px solid var(--ink);
+        border-top: 0;
+        border-radius: 0 0 0 40px;
+        overflow: hidden;
+    }
+    .jobs article {
+        padding: 2rem;
+        background: #fff;
+    }
+    .jobs article:first-child {
+        border-right: 3px solid var(--ink);
+        background: var(--lemon);
+    }
+    .role {
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    .jobs li + li {
+        margin-top: 0.6rem;
+    }
+
+    .projects {
+        padding: 4rem 0;
+        border-block: 3px solid var(--ink);
+        background: var(--lilac);
+    }
+    .project-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 2rem;
+    }
+    .project-grid article {
+        position: relative;
+        border: 3px solid var(--ink);
+    }
+    .analog {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 2.5rem;
+        border-radius: 0 40px 0 40px;
+        background: var(--ink);
+        color: var(--cream);
+    }
+    .analog h3 {
+        font-size: clamp(2.75rem, 6vw, 4.75rem);
+        letter-spacing: -0.04em;
+        color: var(--green);
+    }
+    .analog .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: auto;
+    }
+    .analog .pill {
+        margin: 0;
+    }
+    .forge {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 40px 0 40px 0;
+        background: var(--cream);
+    }
+    .forge img {
+        width: 100%;
+        border-bottom: 3px solid var(--ink);
+    }
+    .forge div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.75rem 2rem 2rem;
+    }
+
+    footer {
+        padding: 3.5rem 0;
+    }
+    .label {
+        display: grid;
+        grid-template-columns: 17rem 1fr;
+        gap: 1.5rem 2.5rem;
+        align-items: center;
+    }
+    .count {
+        font-size: 3.5rem;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+    }
+    .barcode {
+        display: flex;
+        gap: 1.5px;
+        height: 9rem;
+        padding: 1rem;
+        border: 3px solid var(--ink);
+        background: var(--cream);
+    }
+    .barcode i {
+        flex-basis: 0;
+        min-width: 0;
+        background: var(--ink);
+    }
+    .repos {
+        grid-column: 1 / -1;
+        font-weight: 600;
+    }
+    .repos a {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+    }
+
+    @media (width < 56rem) {
+        .hero,
+        .felux,
+        .jobs,
+        .project-grid,
+        .label {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .hero {
+            padding-top: 2rem;
+        }
+        h1 {
+            font-size: 14.5vw;
+            padding-left: 0.2em;
+        }
+        .portrait {
+            grid-column: 1;
+            grid-row: auto;
+            min-height: 0;
+            margin-top: 7rem;
+            padding-top: 3rem;
+        }
+        .burst {
+            left: 12%;
+            bottom: 6%;
+            width: 76%;
+        }
+        .corner {
+            left: auto;
+            right: 1.5rem;
+        }
+        .intro {
+            margin-top: 0;
+            border-top: 0;
+            max-width: none;
+        }
+        .felux-head,
+        .jobs article:first-child {
+            border-right: 0;
+            border-bottom: 3px solid var(--ink);
+        }
+    }
+    @media (width < 36rem) {
+        dl {
+            grid-template-columns: 1fr;
+        }
+        .barcode .old {
+            display: none;
+        }
+        .barcode {
+            gap: 1px;
+            padding: 0.5rem;
+        }
+    }
+</style>
