@@ -1,13 +1,7 @@
-import type { ImageMetadata } from 'astro';
-
-import amazonLogo from '@/assets/logos/amazon.png';
-import chirohdLogo from '@/assets/logos/chirohd.png';
-import feluxLogo from '@/assets/logos/felux.png';
 import { site } from '@/data/site';
 
 interface Job {
     company: string;
-    logo: ImageMetadata;
     role: string;
     dates: string;
     points: string[];
@@ -17,7 +11,6 @@ interface Job {
 export const jobs: Job[] = [
     {
         company: 'Felux',
-        logo: feluxLogo,
         role: 'Founding engineer',
         dates: 'Aug 2025 to now',
         url: site.felux,
@@ -31,7 +24,6 @@ export const jobs: Job[] = [
     },
     {
         company: 'ChiroHD',
-        logo: chirohdLogo,
         role: 'Software engineer',
         dates: 'Nov 2021 to Aug 2025',
         points: [
@@ -42,7 +34,6 @@ export const jobs: Job[] = [
     },
     {
         company: 'Amazon',
-        logo: amazonLogo,
         role: 'Software engineer intern, two summers',
         dates: 'Summer 2022 and 2023',
         points: [

@@ -1,67 +1,45 @@
 ---
-import type { ImageMetadata } from 'astro';
-
-import Energy from '@/components/Energy.astro';
-
 interface Props {
-    icon?: ImageMetadata;
     note?: string;
 }
 
-const { icon, note } = Astro.props;
+const { note } = Astro.props;
 ---
 
 <div class="plate">
     <div class="name menu-text">
-        <Energy />
-        {icon && (
-            <img
-                class="pixelated"
-                src={icon.src}
-                width={icon.width * 2}
-                height={icon.height * 2}
-                alt=""
-            />
-        )}
         <slot />
     </div>
-    {note && <p class="note">{note}</p>}
+    {note && <p class="text-xs font-bold">{note}</p>}
 </div>
 
 <style>
+    /* A small slate tab on a thin line that runs across to the note. */
     .plate {
         display: flex;
-        align-items: stretch;
-        min-height: 2.5rem;
-        overflow: hidden;
-        border: 1px solid #061a15;
-        border-radius: 3px 99px 99px 3px;
-        background: linear-gradient(#eef8f2, #b0c6ba 55%, #93ab9e);
-        box-shadow:
-            0 1px 0 #ffffff59,
-            0 3px 5px rgb(10 10 35 / 0.5);
+        gap: 1rem;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #9aa9ae;
     }
 
     .name {
         position: relative;
         isolation: isolate;
         display: flex;
-        flex: 0 0 54%;
-        gap: 0.6rem;
         align-items: center;
-        padding: 0.2rem 2.25rem 0.2rem 1rem;
-        clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
-        font-size: 1.05rem;
+        height: 1.75rem;
+        padding: 0 1.6rem 0 0.75rem;
+        font-size: 0.95rem;
         font-weight: 700;
     }
 
-    .note {
-        flex: 1;
-        align-self: center;
-        padding: 0.25rem 1.25rem 0.25rem 0.25rem;
-        color: #15171c;
-        font-weight: 700;
-        line-height: 1.3;
-        text-align: right;
+    .name::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(#2f5d6a, #17343e);
+        clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 100%, 0 100%);
     }
 </style>

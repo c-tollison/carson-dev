@@ -16,8 +16,8 @@
 <script>
     import { playEnergy } from '@/animation/energy';
 
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-        playEnergy(
-            document.querySelectorAll<HTMLCanvasElement>('[data-energy]'),
-        );
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-energy]');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (canvas && !still) playEnergy(canvas);
 </script>
