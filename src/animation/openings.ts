@@ -1,18 +1,32 @@
+// Things that come into view together open one after another.
+const STAGGER = 55;
+const LONGEST_WAIT = 600;
+
 /**
- * Opening animations play when the page loads. Anything that was off screen by
- * then plays again the first time it is scrolled to.
+ * Holds each element's CSS opening animation until the element is scrolled to.
+ * Without scripts, the animations play when the page loads.
  */
-export function replayOpenings(elements: Iterable<Element>) {
-    const observer = new IntersectionObserver((entries) => {
-        for (const { isIntersecting, target } of entries) {
-            if (!isIntersecting) continue;
-            observer.unobserve(target);
-            for (const animation of target.getAnimations({ subtree: true })) {
-                if (animation.playState !== 'finished') continue;
-                animation.cancel();
-                animation.play();
+export function openOnScroll(elements: Iterable<Element>) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.sort(
+                (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
+            );
+            let wait = 0;
+            for (const { isIntersecting, target } of entries) {
+                for (const animation of target.getAnimations({
+                    subtree: true,
+                })) {
+                    if (isIntersecting) animation.play();
+                    else animation.pause();
+                    animation.currentTime = isIntersecting ? -wait : 0;
+                }
+                if (!isIntersecting) continue;
+                observer.unobserve(target);
+                wait = Math.min(wait + STAGGER, LONGEST_WAIT);
             }
-        }
-    });
+        },
+        { rootMargin: '0px 0px -5%' }
+    );
     for (const element of elements) observer.observe(element);
 }
