@@ -1,13 +1,5 @@
 ---
 import { gambits } from '@/data/profile';
-import { site } from '@/data/site';
-
-const links = {
-    email: `mailto:${site.email}`,
-    linkedin: site.linkedin,
-    github: site.github,
-    analog: 'https://analog.coji-dev.com',
-};
 ---
 
 <ol class="flex flex-col gap-1">
@@ -15,7 +7,7 @@ const links = {
         <li>
             <a
                 class:list={['gambit cursor-arrow', i < 2 && 'ally']}
-                href={links[gambit.to]}
+                href={gambit.href}
                 data-help={gambit.help}
             >
                 <span class="number" aria-hidden="true">

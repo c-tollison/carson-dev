@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 import bidforge from '@/assets/bidforge.webp';
+import { site } from '@/data/site';
 
 interface Project {
     name: string;
@@ -21,10 +22,10 @@ export const projects: Project[] = [
             'Track the manga, light novels and books you own. Scan a barcode to add one, share shelves with friends and family, and log what you’ve read. I run it on my own server, with automatic deploys and daily database backups.',
         tools: ['Vue', 'Hono', 'PostgreSQL', 'Drizzle', 'Docker'],
         links: [
-            { label: 'Open Analog', href: 'https://analog.coji-dev.com' },
+            { label: 'Open Analog', href: site.analog },
             {
                 label: 'View the code',
-                href: 'https://github.com/c-tollison/analog',
+                href: `${site.github}/analog`,
             },
         ],
     },

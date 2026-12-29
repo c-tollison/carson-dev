@@ -1,9 +1,11 @@
 ---
 import Digits from '@/components/Digits.astro';
+import { CODING_SINCE } from '@/data/profile';
+import { site } from '@/data/site';
 import { getGitHub } from '@/lib/github';
 
 const { total, weeks } = await getGitHub();
-const level = new Date().getFullYear() - 2021;
+const level = new Date().getFullYear() - CODING_SINCE;
 
 // Overdrive is the last seven days measured against the best week of the year.
 const counts = weeks.flat().map((day) => day.contributionCount);
@@ -18,7 +20,7 @@ const overdrive = Math.round((lastSeven / best) * 100);
 ---
 
 <div class="status">
-    <h1 class="name menu-text">Carson Tollison</h1>
+    <h1 class="name menu-text">{site.name}</h1>
     <dl class="stats">
         <div data-help="Years I've been coding for work.">
             <dt style="color:#0d7a4a">LV</dt>
@@ -62,7 +64,7 @@ const overdrive = Math.round((lastSeven / best) * 100);
         display: flex;
         align-items: center;
         padding-left: 1rem;
-        background: url('../assets/art/storm.webp') 30% 40%;
+        background: url('../assets/textures/storm.webp') 30% 40%;
         clip-path: polygon(0 0, 100% 0, calc(100% - 1.75rem) 100%, 0 100%);
         font-size: 1.2rem;
         font-weight: 700;

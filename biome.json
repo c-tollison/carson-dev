@@ -5,7 +5,13 @@
         "useIgnoreFile": true
     },
     "files": {
-        "includes": ["**", "!.claude", "!infrastructure", "!**/*.astro"]
+        "includes": [
+            "**",
+            "!.claude",
+            "!infrastructure",
+            "!src/assets",
+            "!**/*.astro"
+        ]
     },
     "formatter": {
         "enabled": true,

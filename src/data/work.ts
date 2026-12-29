@@ -19,7 +19,6 @@ export const felux = {
             body: 'A daily digest of each person’s pipeline took daily active usage from 30% to 75%.',
         },
     ],
-    tools: ['TypeScript', 'PostgreSQL', 'Mastra', 'SQS', 'ECS Fargate'],
 };
 
 export const earlierJobs = [

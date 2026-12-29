@@ -21,7 +21,15 @@ pnpm check
 pnpm build
 ```
 
-Page content lives in `src/data`.
+### Where things are
+
+- `src/data`: the words on the page, such as jobs, projects and links.
+- `src/components`: one file for each part of the page.
+- `src/animation/city.ts`: the moving city in the header.
+- `src/lib/github.ts`: the GitHub request.
+- `scripts/art`: draws the city and the background textures.
+
+Don't edit the pictures in `src/assets/city` and `src/assets/textures` by hand. Change the scripts, then run `pnpm art` to redraw them.
 
 ## Deployment
 

@@ -1,6 +1,10 @@
+import { site } from '@/data/site';
+
+export const CODING_SINCE = 2021;
+
 export const details = [
     { label: 'Location', value: 'South Carolina' },
-    { label: 'Coding for work since', value: '2021' },
+    { label: 'Coding for work since', value: String(CODING_SINCE) },
     {
         label: 'Works on',
         value: 'Backend systems, AI pipelines, whatever the customer needs',
@@ -18,7 +22,7 @@ export const interests = [
     { label: 'Also', value: 'Graphic design', placeholder: false },
 ];
 
-/** Tools on the sphere grid. x and y are positions in a 188 by 400 drawing. */
+/** Tools on the sphere grid. x and y are positions in a 188 by 394 drawing. */
 export const spheres = [
     { name: 'TypeScript', mark: 'TS', x: 58, y: 36, color: '#3f7fd6' },
     { name: 'Postgres', mark: 'Pg', x: 134, y: 80, color: '#2f8f8f' },
@@ -35,25 +39,25 @@ export const gambits = [
     {
         when: 'Has a job or an idea',
         action: 'Email me',
-        to: 'email',
+        href: `mailto:${site.email}`,
         help: 'Send me an email.',
     },
     {
         when: 'Recruiter: any',
         action: 'LinkedIn',
-        to: 'linkedin',
+        href: site.linkedin,
         help: 'Find me on LinkedIn.',
     },
     {
         when: 'Wants to read code',
         action: 'GitHub',
-        to: 'github',
+        href: site.github,
         help: 'Look around my GitHub.',
     },
     {
         when: 'Owns too many books',
         action: 'Open Analog',
-        to: 'analog',
+        href: site.analog,
         help: 'Track your shelves with the app I built.',
     },
-] as const;
+];

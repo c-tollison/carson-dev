@@ -1,0 +1,37 @@
+---
+import { site } from '@/data/site';
+import { felux } from '@/data/work';
+
+const badges = [
+    {
+        label: 'Analog',
+        href: site.analog,
+        style: 'background:#5b3a29;color:#f4e3c8',
+    },
+    {
+        label: 'GitHub',
+        href: site.github,
+        style: 'background:#3a3a44;color:#fff',
+    },
+    { label: 'Felux', href: felux.url, style: 'background:#0f1512;color:#fff' },
+    {
+        label: 'LinkedIn',
+        href: site.linkedin,
+        style: 'background:#1f5f9e;color:#fff',
+    },
+];
+---
+
+<ul class="flex flex-wrap gap-2" aria-label="Badges">
+    {badges.map((badge) => (
+        <li>
+            <a
+                class="grid h-[31px] w-[88px] place-items-center border-2 border-t-white/50 border-r-black/50 border-b-black/50 border-l-white/50 font-digits text-[10px] leading-none hover:brightness-125"
+                style={badge.style}
+                href={badge.href}
+            >
+                {badge.label}
+            </a>
+        </li>
+    ))}
+</ul>

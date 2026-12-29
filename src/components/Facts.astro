@@ -1,0 +1,23 @@
+---
+interface Props {
+    facts: { label: string; value: string; placeholder?: boolean }[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="space-y-2">
+    {facts.map((fact) => (
+        <div>
+            <dt class="font-bold text-gold">{fact.label}</dt>
+            <dd
+                class:list={[
+                    fact.placeholder &&
+                        'border border-dashed border-ember px-2 py-1 text-ember',
+                ]}
+            >
+                {fact.value}
+            </dd>
+        </div>
+    ))}
+</dl>

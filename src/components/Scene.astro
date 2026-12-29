@@ -1,0 +1,38 @@
+---
+import still from '@/assets/city/still.png';
+---
+
+{/* The still picture shows until the animation is ready, or if motion is off. */}
+<img
+    class="scene pixelated"
+    src={still.src}
+    width={still.width}
+    height={still.height}
+    alt="Pixel art of a green neon city at dusk, with a bullet train, a red tower and a glowing reactor"
+/>
+<canvas
+    class="scene pixelated"
+    width={still.width}
+    height={still.height}
+    aria-hidden="true"
+    data-scene
+></canvas>
+
+<style>
+    .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 58% 50%;
+    }
+</style>
+
+<script>
+    import { playCity } from '@/animation/city';
+
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-scene]');
+    if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        playCity(canvas);
+</script>

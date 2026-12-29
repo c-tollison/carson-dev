@@ -6,4 +6,5 @@ export const site = {
     email: 'tollison.carson@gmail.com',
     github: 'https://github.com/c-tollison',
     linkedin: 'https://www.linkedin.com/in/carson-tollison/',
+    analog: 'https://analog.coji-dev.com',
 };

@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 
-export const GITHUB_LOGIN = 'c-tollison';
+const GITHUB_LOGIN = 'c-tollison';
 
 const LEVELS = [
     'NONE',
@@ -22,13 +22,13 @@ const query = `
                 }
             }
             repositories(
-                first: 4
+                first: 1
                 privacy: PUBLIC
                 isFork: false
                 ownerAffiliations: OWNER
                 orderBy: { field: PUSHED_AT, direction: DESC }
             ) {
-                nodes { name description url pushedAt primaryLanguage { name } }
+                nodes { name url pushedAt }
             }
         }
     }
@@ -62,12 +62,8 @@ const responseSchema = z.object({
                 nodes: z.array(
                     z.object({
                         name: z.string(),
-                        description: z.string().nullable(),
                         url: z.string(),
                         pushedAt: z.string(),
-                        primaryLanguage: z
-                            .object({ name: z.string() })
-                            .nullable(),
                     })
                 ),
             }),
@@ -95,7 +91,7 @@ async function fetchGitHub() {
     return {
         total: calendar.totalContributions,
         weeks: calendar.weeks.map((week) => week.contributionDays),
-        repos: user.repositories.nodes,
+        latestRepo: user.repositories.nodes[0],
     };
 }
 
