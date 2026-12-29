@@ -1,5 +1,6 @@
 ---
 import Digits from '@/components/Digits.astro';
+import Energy from '@/components/Energy.astro';
 import { site } from '@/data/site';
 import { getTotalContributions } from '@/lib/github';
 import { getLevel } from '@/lib/level';
@@ -9,7 +10,10 @@ const { level, progress, remaining } = getLevel(exp);
 ---
 
 <div class="status">
-    <h1 class="name menu-text">{site.name}</h1>
+    <h1 class="name menu-text">
+        <Energy />
+        {site.name}
+    </h1>
     <dl class="stats">
         <div>
             <dt style="color:#0d7a4a">LV</dt>
@@ -46,10 +50,11 @@ const { level, progress, remaining } = getLevel(exp);
     }
 
     .name {
+        position: relative;
+        isolation: isolate;
         display: flex;
         align-items: center;
         padding-left: 1rem;
-        background: url('../assets/textures/storm.webp') 30% 40%;
         clip-path: polygon(0 0, 100% 0, calc(100% - 1.75rem) 100%, 0 100%);
         font-size: 1.2rem;
         font-weight: 700;

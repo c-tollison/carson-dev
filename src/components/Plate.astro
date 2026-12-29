@@ -1,4 +1,6 @@
 ---
+import Energy from '@/components/Energy.astro';
+
 interface Props {
     note?: string;
 }
@@ -8,6 +10,7 @@ const { note } = Astro.props;
 
 <div class="plate">
     <div class="name menu-text">
+        <Energy />
         <slot />
     </div>
     {note && <p class="note">{note}</p>}
@@ -28,11 +31,12 @@ const { note } = Astro.props;
     }
 
     .name {
+        position: relative;
+        isolation: isolate;
         display: flex;
         flex: 0 0 54%;
         align-items: center;
         padding: 0.25rem 2.25rem 0.25rem 1rem;
-        background: url('../assets/textures/storm.webp') 60% 40%;
         clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
         font-size: 1.05rem;
         font-weight: 700;

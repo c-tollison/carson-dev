@@ -1,18 +1,16 @@
 // Tools shared by the art scripts: color, noise and a canvas to paint on.
 import sharp from 'sharp';
 
+import { hash, mix, smooth } from '../../src/animation/noise.ts';
+
+export { hash, mix, smooth };
+
 export const W = 450;
 export const H = 150;
 
 export const rgb = (hex) =>
     [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
-export const mix = (a, b, t) => a + (b - a) * t;
 export const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-export const smooth = (t) => t * t * (3 - 2 * t);
-export const hash = (x, y) => {
-    const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
-    return n - Math.floor(n);
-};
 function noise(x, y) {
     const [ix, iy] = [Math.floor(x), Math.floor(y)];
     const [fx, fy] = [smooth(x - ix), smooth(y - iy)];

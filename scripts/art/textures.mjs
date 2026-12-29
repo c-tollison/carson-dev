@@ -1,33 +1,10 @@
 // Draws the repeating textures behind the menus, and the film grain.
 import sharp from 'sharp';
 
-import { hash, mix, random, rgb, smooth } from './lib.mjs';
+import { cloudy } from '../../src/animation/noise.ts';
+import { hash, mix, random, rgb } from './lib.mjs';
 
 const OUT = 'src/assets/textures';
-
-// Layered noise that repeats cleanly at the edges.
-function cloudy(x, y, width, height, scale, seed) {
-    let sum = 0;
-    let weight = 0.5;
-    for (let octave = 0; octave < 4; octave++) {
-        const f = 2 ** octave / scale;
-        const [w, h] = [width * f, height * f];
-        const at = (px, py) => {
-            const [ix, iy] = [Math.floor(px), Math.floor(py)];
-            const [fx, fy] = [smooth(px - ix), smooth(py - iy)];
-            const cell = (cx, cy) =>
-                hash((cx % w) + seed, (cy % h) + octave * 57);
-            return mix(
-                mix(cell(ix, iy), cell(ix + 1, iy), fx),
-                mix(cell(ix, iy + 1), cell(ix + 1, iy + 1), fx),
-                fy
-            );
-        };
-        sum += at(x * f, y * f) * weight;
-        weight /= 2;
-    }
-    return sum;
-}
 
 async function texture(name, width, height, paint) {
     const data = Buffer.alloc(width * height * 3);

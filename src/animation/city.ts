@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-
+import { playWhileVisible } from '@/animation/loop';
 import cityLayer from '@/assets/city/city.png';
 import layout from '@/assets/city/layout.json';
 import lightLayer from '@/assets/city/light.png';
@@ -7,8 +7,6 @@ import skyLayer from '@/assets/city/sky.png';
 import trainLayer from '@/assets/city/train.png';
 
 const { colors, signs, beacons, windows } = layout;
-
-const FRAME = 1000 / 24;
 
 // The gap between the two tall buildings, where the train can be seen.
 const TRACK = { left: 57, right: 416, y: 93, length: 300 };
@@ -223,7 +221,7 @@ export async function playCity(canvas: HTMLCanvasElement) {
         }
     };
 
-    const draw = (time: number) => {
+    playWhileVisible(canvas, 24, (time) => {
         drawSky(time);
         context.drawImage(city, 0, 0);
         drawWindows(time);
@@ -233,25 +231,5 @@ export async function playCity(canvas: HTMLCanvasElement) {
         drawTrain(time);
         drawSigns(time);
         drawSparks(time);
-    };
-
-    // Runs only while the header is on screen.
-    let visible = false;
-    let clock = 0;
-    let last = 0;
-    const loop = (now: number) => {
-        if (!visible) return;
-        const passed = now - last;
-        if (passed >= FRAME) {
-            clock += Math.min(passed, 100);
-            last = now;
-            draw(clock);
-        }
-        requestAnimationFrame(loop);
-    };
-    new IntersectionObserver(([entry]) => {
-        const showing = entry?.isIntersecting ?? false;
-        if (showing && !visible) requestAnimationFrame(loop);
-        visible = showing;
-    }).observe(canvas);
+    });
 }

@@ -25,7 +25,7 @@ pnpm build
 
 - `src/data`: the words on the page, such as jobs, projects and links.
 - `src/components`: one file for each part of the page.
-- `src/animation/city.ts`: the moving city in the header.
+- `src/animation`: the moving city in the header, and the energy behind each name.
 - `src/lib/github.ts`: the GitHub request.
 - `scripts/art`: draws the city and the background textures.
 

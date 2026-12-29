@@ -1,0 +1,23 @@
+{/* The still texture shows until the animation is ready, or if motion is off. */}
+<canvas class="energy" aria-hidden="true" data-energy></canvas>
+
+<style>
+    .energy {
+        position: absolute;
+        inset: 0 auto auto 0;
+        z-index: -1;
+        width: 384px;
+        max-width: none;
+        height: 96px;
+        background: url('../assets/textures/storm.webp');
+    }
+</style>
+
+<script>
+    import { playEnergy } from '@/animation/energy';
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        playEnergy(
+            document.querySelectorAll<HTMLCanvasElement>('[data-energy]'),
+        );
+</script>
