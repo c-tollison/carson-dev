@@ -147,53 +147,45 @@ export async function playCity(canvas: HTMLCanvasElement) {
         }
     };
 
-    // Energy climbs the tower, then the crystal flashes.
-    const drawTower = (time: number) => {
-        const at = (time % 4200) / 1500;
+    // The crystal on the tower flickers now and then.
+    const drawCrystal = (time: number) => {
+        const at = time % 9400;
+        if (at > 90 && (at < 200 || at > 520)) return;
         context.globalCompositeOperation = 'lighter';
-        if (at < 1) {
-            const y = 104 - at * 74;
-            for (let i = 0; i < 12; i++)
-                if (y + i < 105)
-                    dot(234, y + i, '#b8ffd0', 0.7 - i * 0.055, 5, 1);
-        } else if (at < 1.5) {
-            const fade = 1 - (at - 1) * 2;
-            const reach = Math.round(4 + (1 - fade) * 10);
-            dot(236 - reach, 24, '#e8fff4', fade, reach * 2 + 1, 1);
-            dot(236, 24 - reach, '#e8fff4', fade, 1, reach * 2 + 1);
-            dot(233, 21, '#e8fff4', fade * 0.6, 7, 7);
+        for (let i = -5; i <= 5; i++) {
+            const half = 5 - Math.abs(i);
+            dot(236 - half, 24 + i, '#d8fff0', 0.6, half * 2 + 1, 1);
         }
+        dot(228, 24, '#d8fff0', 0.4, 17, 1);
+        dot(236, 16, '#d8fff0', 0.4, 1, 17);
         context.globalCompositeOperation = 'source-over';
     };
 
-    // Trains alternate direction.
+    // The train loops around the city, so it always comes from the left.
     const drawTrain = (time: number) => {
         const since = time - TRAIN.first;
         if (since < 0) return;
         const travel = Math.round((since % TRAIN.every) * TRAIN.speed);
         const span = TRACK.right - TRACK.left;
         if (travel > span + TRACK.length + 30) return;
-        const back = Math.floor(since / TRAIN.every) % 2 === 1;
+        const front = TRACK.left + travel;
         context.save();
         context.beginPath();
         context.rect(TRACK.left, 0, span, canvas.height);
         context.clip();
-        if (back) {
-            context.translate(TRACK.left + TRACK.right, 0);
-            context.scale(-1, 1);
-        }
-        const front = TRACK.left + travel;
         context.drawImage(train, front - TRACK.length, TRACK.y);
         context.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < 5; i++)
+        for (let i = 0; i < 5; i++) {
+            const spread = Math.floor(i / 2);
             dot(
                 front - 4,
-                104 - Math.floor(i / 2),
+                104 - spread,
                 '#fff2b8',
                 0.2,
                 26 - i * 5,
-                1 + Math.floor(i / 2) * 2
+                1 + spread * 2
             );
+        }
         context.restore();
     };
 
@@ -237,7 +229,7 @@ export async function playCity(canvas: HTMLCanvasElement) {
         drawWindows(time);
         drawBeacons(time);
         drawReactor(time);
-        drawTower(time);
+        drawCrystal(time);
         drawTrain(time);
         drawSigns(time);
         drawSparks(time);
