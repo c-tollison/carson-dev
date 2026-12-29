@@ -2,7 +2,7 @@
 
 My personal site, [carson-dev.com](https://carson-dev.com). It's a static [Astro](https://astro.build) site styled with Tailwind, hosted on S3 and CloudFront.
 
-The contribution graph and repo list come from the GitHub API when the site is built. A daily build keeps them current.
+My level comes from the GitHub API when the site is built. A daily build keeps it current. The level curve is in `src/lib/level.ts`.
 
 ## Development
 

@@ -1,22 +1,11 @@
 ---
 import Digits from '@/components/Digits.astro';
-import { CODING_SINCE } from '@/data/profile';
 import { site } from '@/data/site';
-import { getGitHub } from '@/lib/github';
+import { getTotalContributions } from '@/lib/github';
+import { getLevel } from '@/lib/level';
 
-const { total, weeks } = await getGitHub();
-const level = new Date().getFullYear() - CODING_SINCE;
-
-// Overdrive is the last seven days measured against the best week of the year.
-const counts = weeks.flat().map((day) => day.contributionCount);
-const lastSeven = counts.slice(-7).reduce((sum, n) => sum + n, 0);
-const best = Math.max(
-    1,
-    ...counts.map((_, i) =>
-        counts.slice(i, i + 7).reduce((sum, n) => sum + n, 0),
-    ),
-);
-const overdrive = Math.round((lastSeven / best) * 100);
+const exp = await getTotalContributions();
+const { level, progress, remaining } = getLevel(exp);
 ---
 
 <div class="status">
@@ -31,19 +20,18 @@ const overdrive = Math.round((lastSeven / best) * 100);
         <div>
             <dt style="color:#a82c68">EXP</dt>
             <dd>
-                <Digits value={total} length={6} />
+                <Digits value={exp} length={6} />
             </dd>
         </div>
     </dl>
-    <div class="overdrive">
-        <p>
-            OVERDRIVE <span class="sr-only">{overdrive}%</span>
-        </p>
+    <div class="next">
+        <p>{remaining > 0 ? `${remaining} TO LV ${level + 1}` : 'MAX LEVEL'}</p>
         <div class="gauge">
-            <i style={`width:${overdrive}%`}></i>
+            <i style={`width:${Math.round(progress * 100)}%`}></i>
         </div>
     </div>
 </div>
+<p class="mt-2 text-xs text-steel">1 EXP per GitHub contribution</p>
 
 <style>
     .status {
@@ -89,7 +77,7 @@ const overdrive = Math.round((lastSeven / best) * 100);
         font-weight: 700;
     }
 
-    .overdrive {
+    .next {
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -127,7 +115,7 @@ const overdrive = Math.round((lastSeven / best) * 100);
             font-size: 1rem;
         }
 
-        .overdrive {
+        .next {
             grid-column: 1 / -1;
             border-top: 1px solid #4b536b;
             border-left: 0;

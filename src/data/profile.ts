@@ -1,8 +1,6 @@
-export const CODING_SINCE = 2021;
-
 export const details = [
     { label: 'Location', value: 'South Carolina' },
-    { label: 'Coding for work since', value: String(CODING_SINCE) },
+    { label: 'Coding for work since', value: '2021' },
     {
         label: 'Works on',
         value: 'Backend systems, AI pipelines, whatever the customer needs',
