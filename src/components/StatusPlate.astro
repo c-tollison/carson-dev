@@ -43,10 +43,10 @@ const { level, progress, remaining } = getLevel(exp);
         grid-template-columns: 42% 1fr 27%;
         min-height: 3rem;
         overflow: hidden;
-        border: 1px solid #061a15;
+        border: 1px solid #10181c;
         border-radius: 3px 99px 99px 3px;
-        background: linear-gradient(#eef8f2, #b0c6ba 55%, #93ab9e);
-        box-shadow: 0 3px 6px rgb(10 10 35 / 0.55);
+        background: linear-gradient(#e2e9eb, #a8b7bc 55%, #8898a0);
+        box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
     }
 
     .name {
@@ -62,7 +62,7 @@ const { level, progress, remaining } = getLevel(exp);
 
     .stats {
         align-self: center;
-        color: #15171c;
+        color: var(--color-ink);
         font-size: 0.8rem;
         line-height: 1.45;
     }
@@ -89,7 +89,7 @@ const { level, progress, remaining } = getLevel(exp);
         padding: 0.3rem 1.5rem 0.3rem 1rem;
         border-left: 2px solid #4b536b;
         border-radius: 1rem 0 0 1rem;
-        color: #15171c;
+        color: var(--color-ink);
         font-size: 0.7rem;
         font-style: italic;
         font-weight: 700;
@@ -99,14 +99,55 @@ const { level, progress, remaining } = getLevel(exp);
     .gauge {
         height: 9px;
         border: 1px solid #14172b;
+        overflow: hidden;
         background: #2a2d42;
         transform: skewX(-24deg);
     }
 
     .gauge i {
+        position: relative;
         display: block;
         height: 100%;
         background: linear-gradient(#ffd98a, #f2642a 60%, #b8321a);
+    }
+
+    /* Fills when the page opens, then catches the light now and then. */
+    @media (prefers-reduced-motion: no-preference) {
+        .gauge i {
+            overflow: hidden;
+            animation: fill 1.3s 0.2s both cubic-bezier(0.2, 0.7, 0.3, 1);
+            transform-origin: 0 0;
+        }
+
+        .gauge i::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                transparent 40%,
+                #ffffff99 50%,
+                transparent 60%
+            );
+            animation: shine 6s 1.6s infinite both;
+        }
+    }
+
+    @keyframes fill {
+        from {
+            transform: scaleX(0);
+        }
+    }
+
+    @keyframes shine {
+        from {
+            translate: -100% 0;
+        }
+
+        20%,
+        to {
+            translate: 100% 0;
+        }
     }
 
     @media (width < 40rem) {

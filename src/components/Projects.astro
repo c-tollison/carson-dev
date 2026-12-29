@@ -15,12 +15,12 @@ import { projects } from '@/data/projects';
             <div class="flow-root px-4 pt-3">
                 {project.image && (
                     <Image
-                        class="mb-3 w-full border-2 border-steel sm:float-right sm:mb-2 sm:ml-4 sm:w-64"
+                        class="mb-3 w-full border-2 border-[#aab3aa] sm:float-right sm:mb-2 sm:ml-4 sm:w-64"
                         src={project.image.src}
                         alt={project.image.alt}
                     />
                 )}
-                <p class="font-bold text-gold">{project.summary}</p>
+                <p class="font-bold text-rust">{project.summary}</p>
                 <p class="mt-2">{project.details}</p>
                 <p class="mt-2">Made with {project.tools.join(', ')}</p>
                 {project.links.length > 0 && (

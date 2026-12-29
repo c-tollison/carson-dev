@@ -2,32 +2,30 @@
 import Experience from '@/components/Experience.astro';
 import Facts from '@/components/Facts.astro';
 import Links from '@/components/Links.astro';
-import MenuHeading from '@/components/MenuHeading.astro';
 import Nav from '@/components/Nav.astro';
 import Projects from '@/components/Projects.astro';
 import Scene from '@/components/Scene.astro';
 import Skills from '@/components/Skills.astro';
-import Sparkles from '@/components/Sparkles.astro';
 import StatusPlate from '@/components/StatusPlate.astro';
+import Window from '@/components/Window.astro';
 import { details, interests } from '@/data/profile';
 import { site } from '@/data/site';
 import Base from '@/layouts/Base.astro';
 ---
 
 <Base>
-    <Sparkles />
-    <div class="mx-auto max-w-[900px] bg-mako bg-[url(../assets/textures/marble.webp)] shadow-[0_0_0_4px_rgb(3_12_9/0.7)]">
+    <div class="mx-auto max-w-[900px] bg-paper shadow-2xl">
         <header class="relative h-[300px] overflow-hidden">
             <Scene />
         </header>
 
-        <div class="sticky top-0 z-10 bg-void shadow-lg">
+        <div class="sticky top-0 z-10 shadow-lg">
             <Nav />
         </div>
 
-        <div class="md:grid md:grid-cols-[228px_1fr] md:bg-[linear-gradient(90deg,rgb(5_22_18/0.84)_228px,transparent_0)]">
+        <div class="md:grid md:grid-cols-[228px_1fr]">
             <main class="flex flex-col gap-9 p-5 md:col-start-2">
-                <section id="about" class="scroll-mt-14">
+                <section id="bio" class="scroll-mt-14">
                     <StatusPlate />
                     <p class="mt-5">
                         Hey, I’m Carson. I’m a founding engineer at Felux, where
@@ -47,26 +45,29 @@ import Base from '@/layouts/Base.astro';
             </main>
 
             <aside
-                class="flex flex-col gap-6 p-5 max-md:bg-void/80 md:col-start-1 md:row-start-1"
+                class="flex flex-col gap-3.5 bg-shade p-3.5 md:col-start-1 md:row-start-1"
                 aria-label="More about Carson"
             >
-                <div>
-                    <MenuHeading title="Details" />
+                <Window title="Details">
                     <Facts facts={details} />
-                </div>
-                <div>
-                    <MenuHeading title="Interests" />
+                </Window>
+                <Window title="Interests">
                     <Facts facts={interests} />
-                </div>
-                <div>
-                    <MenuHeading title="Skills" />
+                </Window>
+                <Window title="Skills">
                     <Skills />
-                </div>
+                </Window>
             </aside>
         </div>
 
-        <footer class="bg-void px-5 py-3 text-center">
+        <footer class="street menu-text px-5 py-3 text-center">
             {`© ${new Date().getFullYear()} ${site.name}. Thanks for stopping by.`}
         </footer>
     </div>
+
+    <script>
+        import { replayOpenings } from '@/animation/openings';
+
+        replayOpenings(document.querySelectorAll('[data-opening]'));
+    </script>
 </Base>

@@ -1,6 +1,4 @@
 ---
-import MenuHeading from '@/components/MenuHeading.astro';
-
 interface Props {
     title: string;
     id?: string;
@@ -10,6 +8,57 @@ const { title, id } = Astro.props;
 ---
 
 <section id={id} class="scroll-mt-14">
-    <MenuHeading title={title} />
+    <h2 class="header mb-4 text-lg tracking-[0.04em] italic" data-opening>
+        {title}
+    </h2>
     <slot />
 </section>
+
+<style>
+    /* A slanted bar with a gold edge that fades out to the right. */
+    .header {
+        --slant: 14px;
+
+        position: relative;
+        padding: 0.2rem 1rem 0.2rem 1.9rem;
+        background: linear-gradient(
+            90deg,
+            #27505c,
+            #17343e 45%,
+            transparent 96%
+        );
+        clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+        color: var(--color-chalk);
+        text-shadow: 1px 1px 2px #051a16;
+    }
+
+    .header::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 20px;
+        background: var(--color-gold);
+        clip-path: polygon(var(--slant) 0, 100% 0, 6px 100%, 0 100%);
+    }
+
+    .header::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, #d7eef2, transparent 80%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .header {
+            animation: slide-in 0.5s both cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+    }
+
+    @keyframes slide-in {
+        from {
+            opacity: 0;
+            translate: -60px 0;
+        }
+    }
+</style>

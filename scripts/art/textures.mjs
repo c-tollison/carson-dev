@@ -1,8 +1,8 @@
-// Draws the repeating textures behind the menus, and the film grain.
+// Draws the energy texture behind my name, and the road texture.
 import sharp from 'sharp';
 
 import { cloudy } from '../../src/animation/noise.ts';
-import { hash, mix, random, rgb } from './lib.mjs';
+import { clamp, hash, mix, rgb } from './lib.mjs';
 
 const OUT = 'src/assets/textures';
 
@@ -23,45 +23,38 @@ async function texture(name, width, height, paint) {
 const blend = (a, b, t) =>
     rgb(a).map((c, i) => mix(c, rgb(b)[i], Math.max(0, Math.min(1, t))));
 
-const marble = () =>
-    texture('marble', 512, 512, (x, y) =>
-        blend('#0f322f', '#2a6355', cloudy(x, y, 512, 512, 128, 3) * 1.9 - 0.45)
-    );
-
-const stone = () =>
-    texture('stone', 384, 384, (x, y) => {
-        const n = cloudy(x, y, 384, 384, 96, 11);
-        const crack = 1 - Math.abs(cloudy(x, y, 384, 384, 128, 29) * 2.1 - 1);
-        const color = blend(
-            '#27332e',
-            '#637a6c',
-            n * 1.7 - 0.35 + (hash(x, y) - 0.5) * 0.12
-        );
-        return crack > 0.985 ? color.map((c) => c * 0.55) : color;
-    });
-
 const storm = () =>
     texture('storm', 384, 96, (x, y) => {
         const bolt = 1 - Math.abs(cloudy(x, y, 384, 96, 96, 41) * 2.1 - 1);
         const base = blend(
-            '#0b3f38',
-            '#1c8064',
+            '#10242c',
+            '#295461',
             cloudy(x, y, 384, 96, 96, 7) * 1.8 - 0.4
         );
-        return base.map((c, i) => c + bolt ** 22 * [120, 135, 95][i]);
+        return base.map((c, i) => c + bolt ** 22 * [88, 118, 122][i]);
     });
 
-async function grain() {
-    const size = 160;
-    const rand = random(99);
-    const data = Buffer.alloc(size * size * 4);
-    for (let i = 0; i < size * size; i++) {
-        data.fill(rand() > 0.5 ? 255 : 0, i * 4, i * 4 + 3);
-        data[i * 4 + 3] = rand() * 17;
+// Rough gray pixels, like the street in the city. The shades are mixed with an
+// ordered dither.
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const ROAD = ['#1b272c', '#213035', '#28393f'];
+async function asphalt() {
+    const size = 256;
+    const seed = 23;
+    const data = Buffer.alloc(size * size * 3);
+    for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+            const soft = cloudy(x, y, size, size, 64, seed) * 1.3 - 0.12;
+            const grit = hash(x + seed, y) > 0.985 ? -1 : 0;
+            const nudge = (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+            const step = Math.floor(soft * (ROAD.length - 1) + nudge + grit);
+            const shade = ROAD[clamp(step, 0, ROAD.length - 1)];
+            data.set(rgb(shade), (y * size + x) * 3);
+        }
     }
-    await sharp(data, { raw: { width: size, height: size, channels: 4 } })
-        .png({ palette: true, colours: 24 })
-        .toFile(`${OUT}/grain.png`);
+    await sharp(data, { raw: { width: size, height: size, channels: 3 } })
+        .png({ palette: true })
+        .toFile(`${OUT}/asphalt.png`);
 }
 
-await Promise.all([marble(), stone(), storm(), grain()]);
+await Promise.all([storm(), asphalt()]);

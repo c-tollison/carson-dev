@@ -4,47 +4,30 @@ import { skills } from '@/data/profile';
 const links = skills.slice(1).map((to, i) => ({ from: skills[i] ?? to, to }));
 ---
 
-<div class="slab">
-    <svg
-        class="mx-auto block w-full max-w-[188px]"
-        viewBox="0 0 188 394"
-        role="img"
-        aria-label={`Tools I use: ${skills.map((s) => s.name).join(', ')}`}
-    >
-        <g
-            fill="none"
-            stroke="#0c1f18"
-            stroke-opacity="0.55"
-            stroke-width="1.5"
-        >
-            {[30, 38, 62, 90, 96, 132].map((r) => (
-                <circle cx="94" cy="197" r={r} />
-            ))}
-            <circle
-                cx="94"
-                cy="197"
-                r="114"
-                stroke-width="10"
-                stroke-dasharray="3 7"
-            ></circle>
-        </g>
-        {links.map(({ from, to }) => {
-            const d = `M${from.x} ${from.y}L${to.x} ${to.y}`;
-            return (
-                <>
-                    <path
-                        d={d}
-                        stroke="#3dffa0"
-                        stroke-opacity="0.45"
-                        stroke-width="11"
-                    />
-                    <path d={d} stroke="#b4ffd8" stroke-width="6" />
-                    <path d={d} stroke="#14503c" stroke-width="3" />
-                </>
-            );
-        })}
-        {skills.map((s) => (
-            <g>
+<svg
+    class="chart mx-auto block w-full max-w-[188px]"
+    viewBox="0 0 188 394"
+    role="img"
+    aria-label={`Tools I use: ${skills.map((s) => s.name).join(', ')}`}
+>
+    {links.map(({ from, to }) => {
+        const d = `M${from.x} ${from.y}L${to.x} ${to.y}`;
+        return (
+            <g class="path">
+                <path
+                    d={d}
+                    stroke="#3dffa0"
+                    stroke-opacity="0.45"
+                    stroke-width="11"
+                />
+                <path d={d} stroke="#b4ffd8" stroke-width="6" />
+                <path d={d} stroke="#14503c" stroke-width="3" />
+            </g>
+        );
+    })}
+    {skills.map((s) => (
+        <g class="skill">
+            <g class="orb">
                 <circle
                     cx={s.x}
                     cy={s.y}
@@ -89,29 +72,65 @@ const links = skills.slice(1).map((to, i) => ({ from: skills[i] ?? to, to }));
                 >
                     {s.mark}
                 </text>
-                <text
-                    x={s.x}
-                    y={s.y + 38}
-                    fill="#fff"
-                    stroke="#14130c"
-                    stroke-width="3.5"
-                    paint-order="stroke"
-                    text-anchor="middle"
-                    font-size="12"
-                    font-weight="700"
-                >
-                    {s.name}
-                </text>
             </g>
-        ))}
-    </svg>
-</div>
+            <text
+                x={s.x}
+                y={s.y + 38}
+                fill="currentColor"
+                text-anchor="middle"
+                font-size="12"
+                font-weight="700"
+            >
+                {s.name}
+            </text>
+        </g>
+    ))}
+</svg>
 
 <style>
-    .slab {
-        overflow: hidden;
-        border: 1px solid #0c0d10;
-        background: url('../assets/textures/stone.webp');
-        box-shadow: inset 0 0 24px #000000b3;
+    .chart {
+        overflow: visible;
+    }
+
+    .path,
+    .skill,
+    .orb {
+        transition:
+            opacity 0.2s,
+            scale 0.2s,
+            filter 0.2s;
+    }
+
+    .orb {
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    /* The skill under the pointer lights up with its paths. The rest dim. */
+    .chart:has(.skill:hover) :is(.path:not(.lit), .skill:not(:hover)) {
+        opacity: 0.4;
+    }
+
+    .skill:hover .orb {
+        filter: drop-shadow(0 0 6px #4af0a4);
+        scale: 1.14;
+    }
+
+    .path.lit {
+        filter: brightness(1.25) drop-shadow(0 0 4px #4af0a4);
     }
 </style>
+
+<script>
+    // Each path joins a skill to the next one down.
+    const paths = document.querySelectorAll('.chart .path');
+
+    document.querySelectorAll('.chart .skill').forEach((skill, i) => {
+        const light = (lit: boolean) => {
+            paths[i - 1]?.classList.toggle('lit', lit);
+            paths[i]?.classList.toggle('lit', lit);
+        };
+        skill.addEventListener('pointerenter', () => light(true));
+        skill.addEventListener('pointerleave', () => light(false));
+    });
+</script>
