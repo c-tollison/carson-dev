@@ -4,8 +4,8 @@
     "private": true,
     "scripts": {
         "prepare": "husky",
-        "dev": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} astro dev",
-        "build": "astro check && GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} astro build",
+        "dev": "astro dev",
+        "build": "astro check && astro build",
         "preview": "astro preview",
         "art": "node scripts/art/textures.mjs && node scripts/art/city.mjs && node scripts/art/logos.mjs",
         "biome:fix": "biome check --write --no-errors-on-unmatched",

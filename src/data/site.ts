@@ -1,5 +1,6 @@
 export const site = {
     name: 'Carson Tollison',
+    role: 'Founding engineer at Felux',
     title: 'Carson Tollison, software engineer',
     description:
         'Founding engineer at Felux, building software for the steel industry. TypeScript, Postgres and AWS.',

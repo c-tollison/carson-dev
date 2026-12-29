@@ -1,0 +1,63 @@
+---
+import Energy from '@/components/Energy.astro';
+import { site } from '@/data/site';
+---
+
+<div class="bar">
+    <h1 class="name menu-text">
+        <Energy />
+        {site.name}
+    </h1>
+    <p class="role">{site.role}</p>
+</div>
+
+<style>
+    .bar {
+        display: grid;
+        grid-template-columns: 46% 1fr;
+        min-height: 3rem;
+        overflow: hidden;
+        border: 1px solid #10181c;
+        border-radius: 3px 99px 99px 3px;
+        background: linear-gradient(#e2e9eb, #a8b7bc 55%, #8898a0);
+        box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
+    }
+
+    .name {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        padding-left: 1rem;
+        background: #17343e;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 1.75rem) 100%, 0 100%);
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .role {
+        align-self: center;
+        padding: 0.25rem 1.5rem 0.25rem 0.5rem;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.3;
+        text-align: right;
+        text-wrap: balance;
+    }
+
+    @media (width < 40rem) {
+        .bar {
+            grid-template-columns: 54% 1fr;
+        }
+
+        .name {
+            padding-left: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .role {
+            padding-right: 1.1rem;
+            font-size: 0.75rem;
+        }
+    }
+</style>

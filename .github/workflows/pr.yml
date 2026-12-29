@@ -20,5 +20,3 @@ jobs:
                   HUSKY: 0
             - run: pnpm check:ci
             - run: pnpm build
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

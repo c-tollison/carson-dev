@@ -2,11 +2,11 @@
 import Experience from '@/components/Experience.astro';
 import Facts from '@/components/Facts.astro';
 import Links from '@/components/Links.astro';
+import NameBar from '@/components/NameBar.astro';
 import Nav from '@/components/Nav.astro';
 import Projects from '@/components/Projects.astro';
 import Scene from '@/components/Scene.astro';
 import Skills from '@/components/Skills.astro';
-import StatusPlate from '@/components/StatusPlate.astro';
 import Window from '@/components/Window.astro';
 import { details, interests } from '@/data/profile';
 import { site } from '@/data/site';
@@ -26,7 +26,7 @@ import Base from '@/layouts/Base.astro';
         <div class="md:grid md:grid-cols-[228px_1fr]">
             <main class="flex flex-col gap-9 p-5 md:col-start-2">
                 <section id="bio" class="scroll-mt-14">
-                    <StatusPlate />
+                    <NameBar />
                     <p class="mt-5">
                         Hey, I’m Carson. I’m a founding engineer at Felux, where
                         we make software for the steel industry. Lately that

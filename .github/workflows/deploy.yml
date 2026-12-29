@@ -3,9 +3,6 @@ name: Deploy
 on:
     push:
         branches: [main]
-    # Rebuild daily so the GitHub data stays current.
-    schedule:
-        - cron: "17 9 * * *"
     workflow_dispatch:
 
 concurrency:
@@ -30,8 +27,6 @@ jobs:
                   HUSKY: 0
             - run: pnpm check:ci
             - run: pnpm build
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
             - uses: aws-actions/configure-aws-credentials@v6
               with:
                   role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ secrets.AWS_ACCESS_ROLE }}
