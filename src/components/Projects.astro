@@ -20,8 +20,7 @@ import { projects } from '@/data/projects';
                         alt={project.image.alt}
                     />
                 )}
-                <p class="font-bold text-rust">{project.summary}</p>
-                <p class="mt-2">{project.details}</p>
+                <p>{project.description}</p>
                 <p class="mt-2">Made with {project.tools.join(', ')}</p>
                 {project.links.length > 0 && (
                     <p class="mt-2 flex flex-wrap gap-x-5">

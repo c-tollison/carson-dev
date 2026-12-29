@@ -15,18 +15,19 @@ export const jobs: Job[] = [
         dates: 'Aug 2025 to now',
         url: site.felux,
         points: [
-            'Work directly with the companies using Felux and build whatever they need, across the whole stack.',
-            'Rewrote the app from the ground up.',
-            'Built an AI pipeline that reads inbound mail, pulls out quote line items and tracks each deal, at 98% accuracy.',
-            'Built two-way Outlook sync, loading up to 50,000 messages per user at signup.',
-            'Added a daily digest of each person’s pipeline, which took daily active usage from 30% to 75%.',
+            'Work directly with customers and build what they need, across the whole stack.',
+            'Rebuilt the product from scratch: a CRM for steel sales teams, with deals, teams, permissions and dashboards.',
+            'Built an AI workflow that reads each email thread and its attachments, pulls out quotes and purchase orders, and tracks every deal. It has processed about 200,000 emails and saves 1 to 2 hours of manual entry a day.',
+            'Built two-way Outlook sync, and an add-in that shows the deal beside the email.',
+            'Set up the AWS infrastructure, deploys and scheduled jobs.',
         ],
     },
     {
         company: 'ChiroHD',
         role: 'Software engineer',
-        dates: 'Nov 2021 to Aug 2025',
+        dates: 'Aug 2023 to Aug 2025',
         points: [
+            'Built a dashboard that gives 20 engineers their own full copy of the app to work in, replacing a manual deploy process.',
             'Built insurance payment processing for 1,500 clinics, matching line items automatically and sending the rest to a person.',
             'Scaled text messaging past 1 million a month, with bursts of 100,000 an hour.',
             'Replaced a legacy billing system with a double-entry ledger and moved 150,000 weekly transactions onto it.',
@@ -34,7 +35,7 @@ export const jobs: Job[] = [
     },
     {
         company: 'Amazon',
-        role: 'Software engineer intern, two summers',
+        role: 'Software engineer intern',
         dates: 'Summer 2022 and 2023',
         points: [
             'Built a parser framework for multi-gigabyte product files, where a new format takes one new class.',

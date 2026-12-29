@@ -6,7 +6,6 @@ import NameBar from '@/components/NameBar.astro';
 import Nav from '@/components/Nav.astro';
 import Projects from '@/components/Projects.astro';
 import Scene from '@/components/Scene.astro';
-import Skills from '@/components/Skills.astro';
 import Window from '@/components/Window.astro';
 import { details, interests } from '@/data/profile';
 import { site } from '@/data/site';
@@ -28,15 +27,14 @@ import Base from '@/layouts/Base.astro';
                 <section id="bio" class="scroll-mt-14">
                     <NameBar />
                     <p class="mt-5">
-                        Hey, I’m Carson. I’m a founding engineer at Felux, where
-                        we make software for the steel industry. Lately that
-                        means a bit of everything: talking with customers,
-                        building agents, and whatever else needs doing.
+                        Hey, I’m Carson. At Felux I work directly with steel
+                        companies, figure out what they need, and build it. Most
+                        days that’s a mix of AI agents, full-stack work and
+                        talking with customers.
                     </p>
                     <p class="mt-3">
                         On the side I build and run Analog, an app for keeping
-                        track of the books and manga you own. Always down to
-                        talk shop or swap music.
+                        track of the books and manga you own.
                     </p>
                     <div class="mt-5">
                         <Links />
@@ -44,28 +42,26 @@ import Base from '@/layouts/Base.astro';
                 </section>
 
                 <Experience />
-
                 <Projects />
             </main>
 
             <aside
-                class="flex flex-col gap-3.5 bg-shade p-3.5 md:col-start-1 md:row-start-1"
+                class="bg-shade p-3.5 md:col-start-1 md:row-start-1"
                 aria-label="More about Carson"
             >
-                <Window title="Details">
-                    <Facts facts={details} />
-                </Window>
-                <Window title="Interests">
-                    <Facts facts={interests} />
-                </Window>
-                <Window title="Skills">
-                    <Skills />
-                </Window>
+                <div class="flex flex-col gap-3.5 md:sticky md:top-13">
+                    <Window title="Details">
+                        <Facts facts={details} />
+                    </Window>
+                    <Window title="Interests">
+                        <Facts facts={interests} />
+                    </Window>
+                </div>
             </aside>
         </div>
 
         <footer class="street menu-text px-5 py-3 text-center">
-            {`© ${new Date().getFullYear()} ${site.name}. Thanks for stopping by.`}
+            {`© ${new Date().getFullYear()} ${site.name}`}
         </footer>
     </div>
 

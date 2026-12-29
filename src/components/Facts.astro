@@ -1,6 +1,6 @@
 ---
 interface Props {
-    facts: { label: string; value: string; placeholder?: boolean }[];
+    facts: { label: string; value: string }[];
 }
 
 const { facts } = Astro.props;
@@ -10,14 +10,7 @@ const { facts } = Astro.props;
     {facts.map((fact) => (
         <div>
             <dt class="font-bold text-gold">{fact.label}</dt>
-            <dd
-                class:list={[
-                    fact.placeholder &&
-                        'border border-dashed border-gold px-2 py-1 text-gold',
-                ]}
-            >
-                {fact.value}
-            </dd>
+            <dd>{fact.value}</dd>
         </div>
     ))}
 </dl>
