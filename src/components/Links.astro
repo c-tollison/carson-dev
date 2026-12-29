@@ -1,0 +1,40 @@
+---
+import analogLogo from '@/assets/logos/analog.png';
+import feluxLogo from '@/assets/logos/felux.png';
+import githubLogo from '@/assets/logos/github.png';
+import linkedinLogo from '@/assets/logos/linkedin.png';
+import { site } from '@/data/site';
+
+const links = [
+    { label: 'GitHub', href: site.github, icon: githubLogo, color: '#3a3a44' },
+    {
+        label: 'LinkedIn',
+        href: site.linkedin,
+        icon: linkedinLogo,
+        color: '#1f5f9e',
+    },
+    { label: 'Felux', href: site.felux, icon: feluxLogo, color: '#0f1512' },
+    { label: 'Analog', href: site.analog, icon: analogLogo, color: '#5b3a29' },
+];
+---
+
+<ul class="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Links">
+    {links.map((link) => (
+        <li>
+            <a
+                class="flex h-11 items-center justify-center gap-2 border-2 border-t-white/50 border-r-black/50 border-b-black/50 border-l-white/50 font-digits text-[11px] leading-none hover:brightness-125"
+                style={`background:${link.color}`}
+                href={link.href}
+            >
+                <img
+                    class="pixelated"
+                    src={link.icon.src}
+                    width={link.icon.width * 2}
+                    height={link.icon.height * 2}
+                    alt=""
+                />
+                {link.label}
+            </a>
+        </li>
+    ))}
+</ul>

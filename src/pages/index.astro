@@ -1,6 +1,6 @@
 ---
-import Badges from '@/components/Badges.astro';
 import Facts from '@/components/Facts.astro';
+import Links from '@/components/Links.astro';
 import MenuHeading from '@/components/MenuHeading.astro';
 import Nav from '@/components/Nav.astro';
 import Projects from '@/components/Projects.astro';
@@ -40,6 +40,9 @@ import Base from '@/layouts/Base.astro';
                         always happy to talk engineering or trade music
                         recommendations.
                     </p>
+                    <div class="mt-5">
+                        <Links />
+                    </div>
                 </section>
 
                 <Work />
@@ -63,7 +66,6 @@ import Base from '@/layouts/Base.astro';
                     <MenuHeading title="Skills" />
                     <Skills />
                 </div>
-                <Badges />
             </aside>
         </div>
 

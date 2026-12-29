@@ -27,9 +27,9 @@ pnpm build
 - `src/components`: one file for each part of the page.
 - `src/animation`: the moving city in the header, and the energy behind each name.
 - `src/lib/github.ts`: the GitHub request.
-- `scripts/art`: draws the city and the background textures.
+- `scripts/art`: draws the city, the background textures and the pixel logos.
 
-Don't edit the pictures in `src/assets/city` and `src/assets/textures` by hand. Change the scripts, then run `pnpm art` to redraw them.
+Don't edit the pictures in `src/assets/city`, `src/assets/logos` and `src/assets/textures` by hand. Change the scripts, then run `pnpm art` to redraw them.
 
 ## Deployment
 
