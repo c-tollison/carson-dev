@@ -24,9 +24,9 @@ pnpm build
 - `src/data`: the words on the page, such as jobs, projects and links.
 - `src/components`: one file for each part of the page.
 - `src/animation`: the moving city in the header, the energy behind my name, and the opening animations.
-- `scripts/art`: draws the city, the background textures and the pixel logos.
+- `scripts/art`: draws the city, the background textures, the pixel logos and the link preview.
 
-Don't edit the pictures in `src/assets/city`, `src/assets/logos` and `src/assets/textures` by hand. Change the scripts, then run `pnpm art` to redraw them.
+Don't edit the pictures in `src/assets/city`, `src/assets/logos` and `src/assets/textures`, or `public/og-image.png`, by hand. Change the scripts, then run `pnpm art` to redraw them.
 
 ## Deployment
 

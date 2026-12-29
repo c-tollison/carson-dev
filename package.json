@@ -7,7 +7,7 @@
         "dev": "astro dev",
         "build": "astro check && astro build",
         "preview": "astro preview",
-        "art": "node scripts/art/textures.mjs && node scripts/art/city.mjs && node scripts/art/logos.mjs",
+        "art": "node scripts/art/textures.mjs && node scripts/art/city.mjs && node scripts/art/logos.mjs && node scripts/art/preview.mjs",
         "biome:fix": "biome check --write --no-errors-on-unmatched",
         "prettier:fix": "prettier --write --log-level warn",
         "check": "pnpm biome:fix . && pnpm prettier:fix \"**/*.astro\"",
