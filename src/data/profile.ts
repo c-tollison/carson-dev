@@ -1,9 +1,9 @@
 export const details = [
     { label: 'Location', value: 'South Carolina' },
-    { label: 'Coding for work since', value: '2021' },
+    { label: 'Software engineer since', value: '2021' },
     {
-        label: 'Works on',
-        value: 'Backend systems, AI pipelines, whatever the customer needs',
+        label: 'Focus',
+        value: 'AI agents and full-stack systems, forward deployed with customers',
     },
 ];
 

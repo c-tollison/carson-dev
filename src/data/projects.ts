@@ -6,7 +6,6 @@ import { site } from '@/data/site';
 interface Project {
     name: string;
     summary: string;
-    status: string;
     details: string;
     tools: string[];
     links: { label: string; href: string }[];
@@ -16,7 +15,6 @@ interface Project {
 export const projects: Project[] = [
     {
         name: 'Analog',
-        status: 'Live now',
         summary: 'Know what’s on your shelf when you’re standing in the shop.',
         details:
             'Track the manga, light novels and books you own. Scan a barcode to add one, share shelves with friends and family, and log what you’ve read. I run it on my own server, with automatic deploys and daily database backups.',
@@ -31,7 +29,6 @@ export const projects: Project[] = [
     },
     {
         name: 'BidForge',
-        status: 'Client work',
         summary: 'Construction bids without the spreadsheet.',
         details:
             'A construction company sets up a bid template once. BidForge fills in line items from live inventory prices, keeps every version, and turns approved bids into invoices.',
