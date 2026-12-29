@@ -4,12 +4,11 @@
     --font-sans: Verdana, Geneva, "DejaVu Sans", sans-serif;
     --font-digits: var(--font-michroma);
 
-    --color-void: #0b1016;
-    --color-mist: #17232e;
-    --color-indigo: #35356e;
-    --color-steel: #c3ccdc;
-    --color-chalk: #f6f8ff;
-    --color-aqua: #a5ecf5;
+    --color-void: #08130f;
+    --color-mako: #17443d;
+    --color-steel: #bfd3c8;
+    --color-chalk: #f5fff8;
+    --color-mint: #a0f5cc;
     --color-gold: #ffc65a;
     --color-ember: #ff7a3c;
 }
@@ -18,8 +17,8 @@
     html {
         color-scheme: dark;
         background:
-            radial-gradient(90rem 60rem at 12% 100%, #143a4a, transparent 70%),
-            radial-gradient(80rem 60rem at 95% 0%, #2a2458, transparent 65%),
+            radial-gradient(90rem 60rem at 12% 100%, #125040, transparent 70%),
+            radial-gradient(80rem 60rem at 95% 0%, #0f3f42, transparent 65%),
             var(--color-void);
         background-attachment: fixed;
         color: var(--color-chalk);
@@ -52,7 +51,7 @@
 }
 
 @utility link {
-    color: var(--color-aqua);
+    color: var(--color-mint);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -70,10 +69,10 @@
 @utility menu-text {
     letter-spacing: 0.04em;
     text-shadow:
-        1px 1px 0 #10122a,
-        -1px 0 0 #10122a,
-        0 -1px 0 #10122a,
-        1px 2px 2px #10122a;
+        1px 1px 0 #051a16,
+        -1px 0 0 #051a16,
+        0 -1px 0 #051a16,
+        1px 2px 2px #051a16;
 }
 
 /* Charcoal bar that fades out at both ends. */
@@ -82,16 +81,16 @@
     border-image: linear-gradient(
             90deg,
             transparent,
-            #c9cde8 12%,
-            #c9cde8 82%,
+            #a9e6c6 12%,
+            #a9e6c6 82%,
             transparent
         )
         1;
     background: linear-gradient(
         90deg,
         transparent,
-        #191a21 9%,
-        #25262f 80%,
+        #0d1b18 9%,
+        #16302a 80%,
         transparent
     );
 }

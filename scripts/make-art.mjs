@@ -66,7 +66,7 @@ const blend = (a, b, t) =>
 
 const marble = () =>
     texture('marble', 512, 512, (x, y) =>
-        blend('#2f2f66', '#5a5e9e', cloudy(x, y, 512, 512, 128, 3) * 1.9 - 0.45)
+        blend('#0f322f', '#2a6355', cloudy(x, y, 512, 512, 128, 3) * 1.9 - 0.45)
     );
 
 const stone = () =>
@@ -74,8 +74,8 @@ const stone = () =>
         const n = cloudy(x, y, 384, 384, 96, 11);
         const crack = 1 - Math.abs(cloudy(x, y, 384, 384, 128, 29) * 2.1 - 1);
         const color = blend(
-            '#3f3d2f',
-            '#8b8769',
+            '#27332e',
+            '#637a6c',
             n * 1.7 - 0.35 + (hash(x, y) - 0.5) * 0.12
         );
         return crack > 0.985 ? color.map((c) => c * 0.55) : color;
@@ -85,11 +85,11 @@ const storm = () =>
     texture('storm', 384, 96, (x, y) => {
         const bolt = 1 - Math.abs(cloudy(x, y, 384, 96, 96, 41) * 2.1 - 1);
         const base = blend(
-            '#0e3a66',
-            '#1f7da6',
+            '#0b3f38',
+            '#1c8064',
             cloudy(x, y, 384, 96, 96, 7) * 1.8 - 0.4
         );
-        return base.map((c, i) => c + bolt ** 22 * [90, 125, 140][i]);
+        return base.map((c, i) => c + bolt ** 22 * [120, 135, 95][i]);
     });
 
 async function skyCity() {

@@ -7,7 +7,7 @@
         "dev": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} astro dev",
         "build": "astro check && GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} astro build",
         "preview": "astro preview",
-        "art": "node scripts/make-art.mjs",
+        "art": "node scripts/make-art.mjs && node scripts/make-scenes.mjs",
         "biome:fix": "biome check --write --no-errors-on-unmatched",
         "prettier:fix": "prettier --write --log-level warn",
         "check": "pnpm biome:fix . && pnpm prettier:fix \"**/*.astro\"",

@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
-import city from '@/assets/art/city.png';
-import carsonPhoto from '@/assets/carson.jpeg';
+import city from '@/assets/art/scene-neo.png';
 import Box from '@/components/Box.astro';
 import Gambits from '@/components/Gambits.astro';
 import Hero from '@/components/Hero.astro';
@@ -67,7 +66,7 @@ const badges = [
 
 <Base>
     <Sparkles />
-    <div class="mx-auto max-w-[900px] bg-indigo bg-[url(../assets/art/marble.webp)] shadow-[0_0_0_4px_rgb(6_8_16/0.7)]">
+    <div class="mx-auto max-w-[900px] bg-mako bg-[url(../assets/art/marble.webp)] shadow-[0_0_0_4px_rgb(3_12_9/0.7)]">
         <header class="relative h-[300px] overflow-hidden">
             <img
                 class="pixelated absolute inset-0 h-full w-full object-cover object-[58%_50%]"
@@ -76,7 +75,6 @@ const badges = [
                 height={city.height}
                 alt=""
             />
-            <Hero class="absolute right-6 bottom-3 sm:right-16" />
         </header>
 
         <div class="sticky top-0 z-10 bg-void shadow-lg">
@@ -94,20 +92,17 @@ const badges = [
             </nav>
         </div>
 
-        <div class="md:grid md:grid-cols-[228px_1fr] md:grid-rows-[auto_1fr] md:bg-[linear-gradient(90deg,rgb(12_18_26/0.82)_228px,transparent_0)]">
+        <div class="md:grid md:grid-cols-[228px_1fr] md:grid-rows-[auto_1fr] md:bg-[linear-gradient(90deg,rgb(5_22_18/0.84)_228px,transparent_0)]">
             <aside
                 class="flex flex-col gap-3 p-5 max-md:bg-void/80 md:col-start-1 md:row-start-1"
                 aria-label="Profile"
             >
-                <Image
-                    class="aspect-square w-full border-2 border-gold object-cover outline-2 outline-void max-md:max-w-56"
-                    src={carsonPhoto}
-                    alt="Carson smiling, in a red shirt"
-                    width={400}
-                    height={400}
-                    fit="cover"
-                    loading="eager"
-                />
+                <div
+                    class="portrait pixelated flex aspect-square w-full items-end justify-center border-2 border-gold pb-2 outline-2 outline-void max-md:max-w-56"
+                    style={`background-image:url(${city.src})`}
+                >
+                    <Hero scale={5} />
+                </div>
                 {latest && (
                     <p>
                         <b class="text-gold">Last seen:</b> pushing code to{' '}
@@ -158,7 +153,7 @@ const badges = [
                             <dl class="mt-3 flex flex-col gap-3">
                                 {felux.points.map((point) => (
                                     <div>
-                                        <dt class="font-bold text-aqua">
+                                        <dt class="font-bold text-mint">
                                             {point.title}
                                         </dt>
                                         <dd>{point.body}</dd>
@@ -174,7 +169,7 @@ const badges = [
                             </Plate>
                             <div class="px-4 pt-3">
                                 <p class="font-bold text-gold">{job.role}</p>
-                                <ul class="mt-2 list-[square] space-y-1.5 pl-5 marker:text-aqua">
+                                <ul class="mt-2 list-[square] space-y-1.5 pl-5 marker:text-mint">
                                     {job.points.map((point) => (
                                         <li>{point}</li>
                                     ))}
@@ -202,7 +197,7 @@ const badges = [
                                     {project.summary}
                                 </p>
                                 <p class="mt-2">{project.details}</p>
-                                <p class="mt-2 text-aqua">
+                                <p class="mt-2 text-mint">
                                     Made with {project.tools.join(', ')}
                                 </p>
                                 {project.links.length > 0 && (
@@ -290,6 +285,12 @@ const badges = [
 </Base>
 
 <style>
+    /* Stands on the street in front of the reactor. */
+    .portrait {
+        background-position: -590px 100%;
+        background-size: 900px 300px;
+    }
+
     .tab {
         --arrow-x: 8%;
     }
@@ -298,7 +299,7 @@ const badges = [
         background: linear-gradient(
                 70deg,
                 transparent 46%,
-                #9da0b5 46% 54%,
+                #8fb8a4 46% 54%,
                 transparent 54%
             )
             0 50% / 9px 14px no-repeat;
