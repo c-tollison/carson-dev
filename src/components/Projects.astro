@@ -28,7 +28,7 @@ import { projects } from '@/data/projects';
                 {project.links.length > 0 && (
                     <p class="mt-2 flex flex-wrap gap-x-5">
                         {project.links.map((link) => (
-                            <a class="link" href={link.href}>
+                            <a class="link" href={link.href} target="_blank">
                                 {link.label}
                             </a>
                         ))}

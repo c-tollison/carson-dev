@@ -10,7 +10,11 @@ import { jobs } from '@/data/work';
             <Plate icon={job.logo} note={job.dates}>
                 <h3>
                     {job.url ? (
-                        <a class="hover:text-gold" href={job.url}>
+                        <a
+                            class="hover:text-gold"
+                            href={job.url}
+                            target="_blank"
+                        >
                             {job.company}
                         </a>
                     ) : (
