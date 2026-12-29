@@ -21,7 +21,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
         <meta name="description" content={site.description} />
-        <meta name="theme-color" content="#58b368" />
+        <meta name="theme-color" content="#0b1016" />
         <link rel="canonical" href={url} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta property="og:type" content="website" />
@@ -31,10 +31,9 @@ const ogImage = new URL('/og-image.png', Astro.site);
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:alt" content={site.name} />
         <meta name="twitter:card" content="summary_large_image" />
-        <Font cssVariable="--font-unbounded" preload />
-        <Font cssVariable="--font-rubik" preload />
+        <Font cssVariable="--font-michroma" preload />
     </head>
-    <body class="font-sans antialiased">
+    <body class="font-sans">
         <slot />
     </body>
 </html>

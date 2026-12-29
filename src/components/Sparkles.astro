@@ -1,0 +1,103 @@
+<canvas
+    class="fixed inset-0 -z-10 h-full w-full max-[920px]:hidden"
+    aria-hidden="true"
+    data-sparkles
+></canvas>
+
+<script>
+    const COLUMN = 900;
+    const PIXEL = 3;
+    const FRAME = 110;
+    const COLORS = ['#8fe8d4', '#9cc4f0', '#e8d9a0', '#c9b6f2'];
+
+    // How far the points reach on each frame. Zero is a single pixel.
+    const TWINKLE = [0, 0, 1, 1, 2, 3, 2, 1, 1, 0, 0];
+
+    interface Star {
+        x: number;
+        y: number;
+        color: string;
+        reach: number;
+        frame: number;
+    }
+
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-sparkles]');
+    const context = canvas?.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wide = matchMedia('(width > 920px)');
+
+    if (canvas && context) {
+        let stars: Star[] = [];
+        let timer = 0;
+
+        // Stars live in the margins on either side of the page, on a pixel grid.
+        const place = (): Star => {
+            const gutter = Math.max((innerWidth - COLUMN) / 2, 20);
+            const inset = Math.random() * gutter;
+            const x = Math.random() < 0.5 ? inset : innerWidth - inset;
+            return {
+                x: Math.round(x / PIXEL),
+                y: Math.round((Math.random() * innerHeight) / PIXEL),
+                color: COLORS[Math.floor(Math.random() * COLORS.length)] ?? '',
+                reach: Math.random() < 0.3 ? 3 : 1,
+                // A negative frame is a wait before the star appears.
+                frame: -Math.floor(Math.random() * 40),
+            };
+        };
+
+        const dot = (x: number, y: number) =>
+            context.fillRect(x * PIXEL, y * PIXEL, PIXEL, PIXEL);
+
+        const draw = () => {
+            context.clearRect(0, 0, innerWidth, innerHeight);
+            for (const { x, y, color, reach, frame } of stars) {
+                const size = TWINKLE[frame];
+                if (size === undefined) continue;
+                context.fillStyle = color;
+                for (let i = Math.min(size, reach); i > 0; i--) {
+                    context.globalAlpha = 1 - i * 0.25;
+                    dot(x + i, y);
+                    dot(x - i, y);
+                    dot(x, y + i);
+                    dot(x, y - i);
+                }
+                context.globalAlpha = size === 0 ? 0.6 : 1;
+                context.fillStyle = size === 0 ? color : '#ffffff';
+                dot(x, y);
+            }
+        };
+
+        const step = () => {
+            stars = stars.map((star) =>
+                star.frame >= TWINKLE.length
+                    ? place()
+                    : { ...star, frame: star.frame + 1 },
+            );
+            draw();
+        };
+
+        const setup = () => {
+            clearInterval(timer);
+            if (!wide.matches) return;
+            const ratio = Math.min(devicePixelRatio, 2);
+            canvas.width = innerWidth * ratio;
+            canvas.height = innerHeight * ratio;
+            context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            const gutters = Math.max(innerWidth - COLUMN, 40) * innerHeight;
+            const count = Math.min(
+                110,
+                Math.max(14, Math.round(gutters / 6000)),
+            );
+            stars = Array.from({ length: count }, () => {
+                const star = place();
+                // Start partway through, so the page never opens empty.
+                return { ...star, frame: star.frame + TWINKLE.length };
+            });
+            draw();
+            if (!still) timer = window.setInterval(step, FRAME);
+        };
+
+        setup();
+        addEventListener('resize', setup);
+    }
+</script>

@@ -1,0 +1,15 @@
+---
+import MenuHeading from '@/components/MenuHeading.astro';
+
+interface Props {
+    title: string;
+    id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-28">
+    <MenuHeading title={title} />
+    <slot />
+</section>

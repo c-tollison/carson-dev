@@ -1,0 +1,72 @@
+---
+import { carson, palette, sword } from '@/data/sprites';
+
+interface Props {
+    class?: string;
+    scale?: number;
+}
+
+const { class: className, scale = 4 } = Astro.props;
+const width = carson[0]?.length ?? 0;
+
+// The first row of the legs. Everything above it moves as he breathes.
+const HIPS = 21;
+
+/** Turns sprite rows into one SVG path per color. */
+function toPaths(rows: string[], from = 0, to = rows.length) {
+    const paths = new Map<string, string>();
+    rows.slice(from, to).forEach((row, i) => {
+        [...row].forEach((key, x) => {
+            const color = palette[key];
+            if (!color) return;
+            const pixel = `M${x} ${from + i}h1v1h-1z`;
+            paths.set(color, (paths.get(color) ?? '') + pixel);
+        });
+    });
+    return [...paths].map(([fill, d]) => ({ fill, d }));
+}
+
+const layers = [
+    { paths: toPaths(sword), class: 'breathe' },
+    { paths: toPaths(carson, HIPS), class: '' },
+    { paths: toPaths(carson, 0, HIPS), class: 'breathe' },
+];
+---
+
+<svg
+    class={className}
+    width={width * scale}
+    height={(carson.length + 1) * scale}
+    viewBox={`0 0 ${width} ${carson.length + 1}`}
+    shape-rendering="crispEdges"
+    role="img"
+    aria-label="Pixel art of Carson in a black hoodie, with a sword on his back"
+    data-help="That's me. The sword is for merge conflicts."
+>
+    <path
+        d={`M10 ${carson.length - 2}h15v1h2v1h-2v1h-15v-1h-2v-1h2z`}
+        fill="#2a1608"
+        opacity="0.4"
+    ></path>
+    {layers.map((layer) => (
+        <g class={layer.class}>
+            {layer.paths.map((path) => (
+                <path fill={path.fill} d={path.d} />
+            ))}
+        </g>
+    ))}
+</svg>
+
+<style>
+    @media (prefers-reduced-motion: no-preference) {
+        .breathe {
+            animation: breathe 1.8s steps(1) infinite;
+        }
+    }
+
+    @keyframes breathe {
+        50% {
+            transform: translateY(1px);
+        }
+    }
+</style>

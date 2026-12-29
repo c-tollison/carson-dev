@@ -7,18 +7,9 @@ export default defineConfig({
     fonts: [
         {
             provider: fontProviders.fontsource(),
-            name: 'Unbounded',
-            cssVariable: '--font-unbounded',
-            weights: ['400 900'],
-            styles: ['normal'],
-            subsets: ['latin'],
-            fallbacks: ['sans-serif'],
-        },
-        {
-            provider: fontProviders.fontsource(),
-            name: 'Rubik',
-            cssVariable: '--font-rubik',
-            weights: ['400 900'],
+            name: 'Michroma',
+            cssVariable: '--font-michroma',
+            weights: [400],
             styles: ['normal'],
             subsets: ['latin'],
             fallbacks: ['sans-serif'],

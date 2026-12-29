@@ -1,0 +1,138 @@
+---
+import Digits from '@/components/Digits.astro';
+import { getGitHub } from '@/lib/github';
+
+const { total, weeks } = await getGitHub();
+const level = new Date().getFullYear() - 2021;
+
+// Overdrive is the last seven days measured against the best week of the year.
+const counts = weeks.flat().map((day) => day.contributionCount);
+const lastSeven = counts.slice(-7).reduce((sum, n) => sum + n, 0);
+const best = Math.max(
+    1,
+    ...counts.map((_, i) =>
+        counts.slice(i, i + 7).reduce((sum, n) => sum + n, 0),
+    ),
+);
+const overdrive = Math.round((lastSeven / best) * 100);
+---
+
+<div class="status">
+    <h1 class="name menu-text">Carson Tollison</h1>
+    <dl class="stats">
+        <div data-help="Years I've been coding for work.">
+            <dt style="color:#0d7a4a">LV</dt>
+            <dd>
+                <Digits value={level} length={2} />
+            </dd>
+        </div>
+        <div data-help="GitHub contributions in the past year.">
+            <dt style="color:#6a3fb0">EXP</dt>
+            <dd>
+                <Digits value={total} length={6} />
+            </dd>
+        </div>
+    </dl>
+    <div
+        class="overdrive"
+        data-help="My last seven days on GitHub, compared to my best week."
+    >
+        <p>
+            OVERDRIVE <span class="sr-only">{overdrive}%</span>
+        </p>
+        <div class="gauge">
+            <i style={`width:${overdrive}%`}></i>
+        </div>
+    </div>
+</div>
+
+<style>
+    .status {
+        display: grid;
+        grid-template-columns: 42% 1fr 27%;
+        min-height: 3rem;
+        overflow: hidden;
+        border: 1px solid #0d1024;
+        border-radius: 3px 99px 99px 3px;
+        background: linear-gradient(#eef2f8, #b3bdce 55%, #98a4b8);
+        box-shadow: 0 3px 6px rgb(10 10 35 / 0.55);
+    }
+
+    .name {
+        display: flex;
+        align-items: center;
+        padding-left: 1rem;
+        background: url('../assets/art/storm.webp') 30% 40%;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 1.75rem) 100%, 0 100%);
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .stats {
+        align-self: center;
+        color: #161a33;
+        font-size: 0.8rem;
+        line-height: 1.45;
+    }
+
+    .stats div {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .stats div + div {
+        margin-left: 0.6rem;
+    }
+
+    .stats dt {
+        width: 2.4rem;
+        font-style: italic;
+        font-weight: 700;
+    }
+
+    .overdrive {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0.3rem 1.5rem 0.3rem 1rem;
+        border-left: 2px solid #4b536b;
+        border-radius: 1rem 0 0 1rem;
+        color: #161a33;
+        font-size: 0.7rem;
+        font-style: italic;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+    }
+
+    .gauge {
+        height: 9px;
+        border: 1px solid #14172b;
+        background: #2a2d42;
+        transform: skewX(-24deg);
+    }
+
+    .gauge i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(#ffd98a, #f2642a 60%, #b8321a);
+    }
+
+    @media (width < 40rem) {
+        .status {
+            grid-template-columns: 58% 1fr;
+            border-radius: 3px 24px 24px 3px;
+        }
+
+        .name {
+            padding-left: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .overdrive {
+            grid-column: 1 / -1;
+            border-top: 1px solid #4b536b;
+            border-left: 0;
+            border-radius: 0;
+        }
+    }
+</style>

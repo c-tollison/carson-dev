@@ -1,22 +1,23 @@
 ---
+import Hero from '@/components/Hero.astro';
 import Base from '@/layouts/Base.astro';
 ---
 
 <Base title="Page not found">
-    <main class="mx-auto flex min-h-svh max-w-2xl items-center px-4">
-        <div class="flex flex-col items-start gap-4 rounded-tr-[40px] rounded-bl-[40px] border-3 border-ink bg-cream p-8 sm:p-10">
-            <h1 class="font-display text-3xl leading-tight font-black sm:text-4xl">
-                This page doesn’t exist
-            </h1>
-            <p class="text-lg">
-                The link may be old, or the address has a typo.
-            </p>
-            <a
-                class="rounded-2xl border-3 border-ink bg-lemon px-5 py-2 font-extrabold shadow-[4px_4px_0_var(--color-ink)]"
-                href="/"
-            >
-                Go to the home page
-            </a>
+    <main class="mx-auto flex min-h-svh max-w-xl items-center px-4">
+        <div class="flex flex-wrap items-center gap-6 bg-indigo bg-[url(../assets/art/marble.webp)] p-6 sm:p-8">
+            <Hero class="shrink-0" />
+            <div>
+                <h1 class="menu-text text-2xl font-bold italic">
+                    This page doesn’t exist
+                </h1>
+                <p class="my-4">
+                    The link may be old, or the address has a typo.
+                </p>
+                <a class="link" href="/">
+                    Go to the home page
+                </a>
+            </div>
         </div>
     </main>
 </Base>

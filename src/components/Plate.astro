@@ -1,0 +1,50 @@
+---
+interface Props {
+    note?: string;
+}
+
+const { note } = Astro.props;
+---
+
+<div class="plate">
+    <div class="name menu-text">
+        <slot />
+    </div>
+    {note && <p class="note">{note}</p>}
+</div>
+
+<style>
+    .plate {
+        display: flex;
+        align-items: stretch;
+        min-height: 2.5rem;
+        overflow: hidden;
+        border: 1px solid #0d1024;
+        border-radius: 3px 99px 99px 3px;
+        background: linear-gradient(#eef2f8, #b3bdce 55%, #98a4b8);
+        box-shadow:
+            0 1px 0 #ffffff59,
+            0 3px 5px rgb(10 10 35 / 0.5);
+    }
+
+    .name {
+        display: flex;
+        flex: 0 0 54%;
+        align-items: center;
+        padding: 0.25rem 2.25rem 0.25rem 1rem;
+        background: url('../assets/art/storm.webp') 60% 40%;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    .note {
+        flex: 1;
+        align-self: center;
+        padding: 0.25rem 1.25rem 0.25rem 0.25rem;
+        color: #161a33;
+        font-weight: 700;
+        line-height: 1.3;
+        text-align: right;
+    }
+</style>

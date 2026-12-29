@@ -1,0 +1,117 @@
+---
+import { spheres } from '@/data/profile';
+
+const links = spheres.slice(1).map((to, i) => ({ from: spheres[i] ?? to, to }));
+---
+
+<div class="slab">
+    <svg
+        class="mx-auto block w-full max-w-[188px]"
+        viewBox="0 0 188 394"
+        role="img"
+        aria-label={`Tools I use: ${spheres.map((s) => s.name).join(', ')}`}
+    >
+        <g
+            fill="none"
+            stroke="#201e14"
+            stroke-opacity="0.55"
+            stroke-width="1.5"
+        >
+            {[30, 38, 62, 90, 96, 132].map((r) => (
+                <circle cx="94" cy="197" r={r} />
+            ))}
+            <circle
+                cx="94"
+                cy="197"
+                r="114"
+                stroke-width="10"
+                stroke-dasharray="3 7"
+            ></circle>
+        </g>
+        {links.map(({ from, to }) => {
+            const d = `M${from.x} ${from.y}L${to.x} ${to.y}`;
+            return (
+                <>
+                    <path
+                        d={d}
+                        stroke="#37c3ff"
+                        stroke-opacity="0.45"
+                        stroke-width="11"
+                    />
+                    <path d={d} stroke="#a5ecff" stroke-width="6" />
+                    <path d={d} stroke="#1d3a52" stroke-width="3" />
+                </>
+            );
+        })}
+        {spheres.map((s) => (
+            <g>
+                <circle
+                    cx={s.x}
+                    cy={s.y}
+                    r="22"
+                    fill="none"
+                    stroke="#3fc4ff"
+                    stroke-width="5"
+                    stroke-dasharray="13 4.28"
+                />
+                <circle
+                    cx={s.x}
+                    cy={s.y}
+                    r="19"
+                    fill="#d9dee6"
+                    stroke="#15161c"
+                    stroke-width="1.5"
+                />
+                <circle
+                    cx={s.x}
+                    cy={s.y}
+                    r="15.5"
+                    fill={s.color}
+                    stroke="#15161c"
+                    stroke-width="1.5"
+                />
+                <ellipse
+                    cx={s.x}
+                    cy={s.y - 7}
+                    rx="10"
+                    ry="5.5"
+                    fill="#fff"
+                    opacity="0.35"
+                />
+                <text
+                    x={s.x}
+                    y={s.y + 5}
+                    fill="#fff"
+                    text-anchor="middle"
+                    font-size="13"
+                    font-weight="700"
+                    aria-hidden="true"
+                >
+                    {s.mark}
+                </text>
+                <text
+                    x={s.x}
+                    y={s.y + 38}
+                    fill="#fff"
+                    stroke="#14130c"
+                    stroke-width="3.5"
+                    paint-order="stroke"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="700"
+                >
+                    {s.name}
+                </text>
+            </g>
+        ))}
+    </svg>
+</div>
+
+<style>
+    .slab {
+        overflow: hidden;
+        border: 1px solid #0c0d10;
+        background: url('../assets/art/stone.webp');
+        box-shadow: inset 0 0 24px #000000b3;
+    }
+</style>
