@@ -51,7 +51,7 @@
 }
 
 @utility link {
-    color: var(--color-mint);
+    color: var(--color-chalk);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 2px;
