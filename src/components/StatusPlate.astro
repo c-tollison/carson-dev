@@ -22,23 +22,20 @@ const overdrive = Math.round((lastSeven / best) * 100);
 <div class="status">
     <h1 class="name menu-text">{site.name}</h1>
     <dl class="stats">
-        <div data-help="Years I've been coding for work.">
+        <div>
             <dt style="color:#0d7a4a">LV</dt>
             <dd>
                 <Digits value={level} length={2} />
             </dd>
         </div>
-        <div data-help="GitHub contributions in the past year.">
+        <div>
             <dt style="color:#a82c68">EXP</dt>
             <dd>
                 <Digits value={total} length={6} />
             </dd>
         </div>
     </dl>
-    <div
-        class="overdrive"
-        data-help="My last seven days on GitHub, compared to my best week."
-    >
+    <div class="overdrive">
         <p>
             OVERDRIVE <span class="sr-only">{overdrive}%</span>
         </p>

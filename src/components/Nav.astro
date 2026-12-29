@@ -1,17 +1,8 @@
 ---
 const nav = [
-    {
-        label: 'Status',
-        href: '#about',
-        help: 'See who I am and how to reach me.',
-    },
-    {
-        label: 'Work',
-        href: '#work',
-        help: 'Look through my jobs, starting with Felux.',
-    },
-    { label: 'Projects', href: '#projects', help: 'See things I’ve built.' },
-    { label: 'Licenses', href: '#licenses', help: 'View my year on GitHub.' },
+    { label: 'Status', href: '#about' },
+    { label: 'Work', href: '#work' },
+    { label: 'Projects', href: '#projects' },
 ];
 ---
 
@@ -20,7 +11,6 @@ const nav = [
         <a
             class="tab menu-text cursor-arrow flex-1 py-1.5 text-center font-bold"
             href={item.href}
-            data-help={item.help}
         >
             {item.label}
         </a>

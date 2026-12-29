@@ -1,7 +1,7 @@
 ---
-import { spheres } from '@/data/profile';
+import { skills } from '@/data/profile';
 
-const links = spheres.slice(1).map((to, i) => ({ from: spheres[i] ?? to, to }));
+const links = skills.slice(1).map((to, i) => ({ from: skills[i] ?? to, to }));
 ---
 
 <div class="slab">
@@ -9,7 +9,7 @@ const links = spheres.slice(1).map((to, i) => ({ from: spheres[i] ?? to, to }));
         class="mx-auto block w-full max-w-[188px]"
         viewBox="0 0 188 394"
         role="img"
-        aria-label={`Tools I use: ${spheres.map((s) => s.name).join(', ')}`}
+        aria-label={`Tools I use: ${skills.map((s) => s.name).join(', ')}`}
     >
         <g
             fill="none"
@@ -43,7 +43,7 @@ const links = spheres.slice(1).map((to, i) => ({ from: spheres[i] ?? to, to }));
                 </>
             );
         })}
-        {spheres.map((s) => (
+        {skills.map((s) => (
             <g>
                 <circle
                     cx={s.x}

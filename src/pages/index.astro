@@ -1,17 +1,12 @@
 ---
 import Badges from '@/components/Badges.astro';
 import Facts from '@/components/Facts.astro';
-import Gambits from '@/components/Gambits.astro';
-import HelpBar from '@/components/HelpBar.astro';
-import LastSeen from '@/components/LastSeen.astro';
-import LicenseBoard from '@/components/LicenseBoard.astro';
 import MenuHeading from '@/components/MenuHeading.astro';
 import Nav from '@/components/Nav.astro';
 import Projects from '@/components/Projects.astro';
 import Scene from '@/components/Scene.astro';
-import Section from '@/components/Section.astro';
+import Skills from '@/components/Skills.astro';
 import Sparkles from '@/components/Sparkles.astro';
-import SphereGrid from '@/components/SphereGrid.astro';
 import StatusPlate from '@/components/StatusPlate.astro';
 import Work from '@/components/Work.astro';
 import { details, interests } from '@/data/profile';
@@ -27,20 +22,12 @@ import Base from '@/layouts/Base.astro';
         </header>
 
         <div class="sticky top-0 z-10 bg-void shadow-lg">
-            <HelpBar />
             <Nav />
         </div>
 
-        <div class="md:grid md:grid-cols-[228px_1fr] md:grid-rows-[auto_1fr] md:bg-[linear-gradient(90deg,rgb(5_22_18/0.84)_228px,transparent_0)]">
-            <aside
-                class="flex flex-col gap-3 p-5 max-md:bg-void/80 md:col-start-1 md:row-start-1"
-                aria-label="Profile"
-            >
-                <LastSeen />
-            </aside>
-
-            <main class="flex flex-col gap-9 p-5 md:col-start-2 md:row-span-2 md:row-start-1">
-                <section id="about" class="scroll-mt-28">
+        <div class="md:grid md:grid-cols-[228px_1fr] md:bg-[linear-gradient(90deg,rgb(5_22_18/0.84)_228px,transparent_0)]">
+            <main class="flex flex-col gap-9 p-5 md:col-start-2">
+                <section id="about" class="scroll-mt-14">
                     <StatusPlate />
                     <p class="mt-5 text-base leading-relaxed font-bold">
                         I’m a founding engineer at Felux, where I build software
@@ -55,17 +42,13 @@ import Base from '@/layouts/Base.astro';
                     </p>
                 </section>
 
-                <Section title="Gambits">
-                    <Gambits />
-                </Section>
-
                 <Work />
 
                 <Projects />
             </main>
 
             <aside
-                class="flex flex-col gap-6 p-5 max-md:bg-void/80 md:col-start-1 md:row-start-2 md:pt-2"
+                class="flex flex-col gap-6 p-5 max-md:bg-void/80 md:col-start-1 md:row-start-1"
                 aria-label="More about Carson"
             >
                 <div>
@@ -77,17 +60,11 @@ import Base from '@/layouts/Base.astro';
                     <Facts facts={interests} />
                 </div>
                 <div>
-                    <MenuHeading title="Sphere grid" />
-                    <SphereGrid />
+                    <MenuHeading title="Skills" />
+                    <Skills />
                 </div>
                 <Badges />
             </aside>
-        </div>
-
-        <div class="p-5">
-            <Section id="licenses" title="License board">
-                <LicenseBoard />
-            </Section>
         </div>
 
         <footer class="bg-void px-5 py-3 text-center text-steel">
