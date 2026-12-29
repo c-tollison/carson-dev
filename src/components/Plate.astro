@@ -1,16 +1,28 @@
 ---
+import type { ImageMetadata } from 'astro';
+
 import Energy from '@/components/Energy.astro';
 
 interface Props {
+    icon?: ImageMetadata;
     note?: string;
 }
 
-const { note } = Astro.props;
+const { icon, note } = Astro.props;
 ---
 
 <div class="plate">
     <div class="name menu-text">
         <Energy />
+        {icon && (
+            <img
+                class="pixelated"
+                src={icon.src}
+                width={icon.width * 2}
+                height={icon.height * 2}
+                alt=""
+            />
+        )}
         <slot />
     </div>
     {note && <p class="note">{note}</p>}
@@ -35,8 +47,9 @@ const { note } = Astro.props;
         isolation: isolate;
         display: flex;
         flex: 0 0 54%;
+        gap: 0.6rem;
         align-items: center;
-        padding: 0.25rem 2.25rem 0.25rem 1rem;
+        padding: 0.2rem 2.25rem 0.2rem 1rem;
         clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
         font-size: 1.05rem;
         font-weight: 700;

@@ -1,4 +1,5 @@
 ---
+import Experience from '@/components/Experience.astro';
 import Facts from '@/components/Facts.astro';
 import Links from '@/components/Links.astro';
 import MenuHeading from '@/components/MenuHeading.astro';
@@ -8,7 +9,6 @@ import Scene from '@/components/Scene.astro';
 import Skills from '@/components/Skills.astro';
 import Sparkles from '@/components/Sparkles.astro';
 import StatusPlate from '@/components/StatusPlate.astro';
-import Work from '@/components/Work.astro';
 import { details, interests } from '@/data/profile';
 import { site } from '@/data/site';
 import Base from '@/layouts/Base.astro';
@@ -45,7 +45,7 @@ import Base from '@/layouts/Base.astro';
                     </div>
                 </section>
 
-                <Work />
+                <Experience />
 
                 <Projects />
             </main>

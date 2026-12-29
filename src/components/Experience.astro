@@ -1,0 +1,31 @@
+---
+import Plate from '@/components/Plate.astro';
+import Section from '@/components/Section.astro';
+import { jobs } from '@/data/work';
+---
+
+<Section id="experience" title="Experience">
+    {jobs.map((job) => (
+        <article class="not-first-of-type:mt-7">
+            <Plate icon={job.logo} note={job.dates}>
+                <h3>
+                    {job.url ? (
+                        <a class="hover:text-gold" href={job.url}>
+                            {job.company}
+                        </a>
+                    ) : (
+                        job.company
+                    )}
+                </h3>
+            </Plate>
+            <div class="px-4 pt-3">
+                <p class="font-bold text-gold">{job.role}</p>
+                <ul class="mt-2 list-[square] space-y-1.5 pl-5 marker:text-mint">
+                    {job.points.map((point) => (
+                        <li>{point}</li>
+                    ))}
+                </ul>
+            </div>
+        </article>
+    ))}
+</Section>
