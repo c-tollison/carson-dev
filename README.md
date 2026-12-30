@@ -67,6 +67,6 @@ The project utilizes a serverless architecture on AWS:
 Key components:
 
 - Route 53 for DNS management
-- CloudFront as CDN
+- CloudFront as CDN, on its Free plan. The plan itself is not in the code: it was turned on through the AWS API, and can be managed in the CloudFront console.
 - S3 for static website hosting
 - Certificate Manager for SSL/TLS
