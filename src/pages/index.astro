@@ -63,6 +63,10 @@ import Base from '@/layouts/Base.astro';
     <script>
         import { openOnScroll } from '@/animation/openings';
 
-        openOnScroll(document.querySelectorAll('.rise, [data-opening]'));
+        openOnScroll(
+            document.querySelectorAll(
+                '.rise, [data-together], [data-opening]:not([data-together] *)',
+            ),
+        );
     </script>
 </Base>

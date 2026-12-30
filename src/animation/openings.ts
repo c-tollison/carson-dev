@@ -4,6 +4,7 @@ const LONGEST_WAIT = 600;
 
 /**
  * Holds each element's CSS opening animation until the element is scrolled to.
+ * Everything inside a `data-together` element opens as soon as any of it shows.
  * Without scripts, the animations play when the page loads.
  */
 export function openOnScroll(elements: Iterable<Element>) {
@@ -14,16 +15,19 @@ export function openOnScroll(elements: Iterable<Element>) {
             );
             let wait = 0;
             for (const { isIntersecting, target } of entries) {
-                for (const animation of target.getAnimations({
-                    subtree: true,
-                })) {
-                    if (isIntersecting) animation.play();
-                    else animation.pause();
-                    animation.currentTime = isIntersecting ? -wait : 0;
+                const together = target.hasAttribute('data-together');
+                for (const part of together ? target.children : [target]) {
+                    for (const animation of part.getAnimations({
+                        subtree: true,
+                    })) {
+                        if (isIntersecting) animation.play();
+                        else animation.pause();
+                        animation.currentTime = isIntersecting ? -wait : 0;
+                    }
+                    if (isIntersecting)
+                        wait = Math.min(wait + STAGGER, LONGEST_WAIT);
                 }
-                if (!isIntersecting) continue;
-                observer.unobserve(target);
-                wait = Math.min(wait + STAGGER, LONGEST_WAIT);
+                if (isIntersecting) observer.unobserve(target);
             }
         },
         { rootMargin: '0px 0px -40px' }
