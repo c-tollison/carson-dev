@@ -6,6 +6,74 @@ resource "aws_cloudfront_origin_access_control" "s3" {
     signing_protocol                  = "sigv4"
 }
 
+# Amazon's own policy. It follows the cache-control headers set at deploy.
+data "aws_cloudfront_cache_policy" "optimized" {
+    name = "Managed-CachingOptimized"
+}
+
+# The site is on CloudFront's Free plan, which never bills for extra traffic.
+# The plan needs a firewall and pays for it. It allows up to five rules.
+# It also serves from every location, so the distribution sets no price class.
+resource "aws_wafv2_web_acl" "main" {
+    name  = "${var.project_name}-firewall"
+    scope = "CLOUDFRONT"
+
+    default_action {
+        allow {}
+    }
+
+    rule {
+        name     = "too-many-requests"
+        priority = 0
+
+        action {
+            block {}
+        }
+
+        # Per IP address, every five minutes. One visit is about 20 requests.
+        statement {
+            rate_based_statement {
+                limit              = 2000
+                aggregate_key_type = "IP"
+            }
+        }
+
+        visibility_config {
+            cloudwatch_metrics_enabled = true
+            metric_name                = "too-many-requests"
+            sampled_requests_enabled   = true
+        }
+    }
+
+    rule {
+        name     = "known-bad-addresses"
+        priority = 1
+
+        override_action {
+            none {}
+        }
+
+        statement {
+            managed_rule_group_statement {
+                name        = "AWSManagedRulesAmazonIpReputationList"
+                vendor_name = "AWS"
+            }
+        }
+
+        visibility_config {
+            cloudwatch_metrics_enabled = true
+            metric_name                = "known-bad-addresses"
+            sampled_requests_enabled   = true
+        }
+    }
+
+    visibility_config {
+        cloudwatch_metrics_enabled = true
+        metric_name                = "firewall"
+        sampled_requests_enabled   = true
+    }
+}
+
 resource "aws_cloudfront_distribution" "main" {
     origin {
         domain_name               = var.main_bucket_regional_domain_name
@@ -15,14 +83,13 @@ resource "aws_cloudfront_distribution" "main" {
 
     enabled             = true
     is_ipv6_enabled     = true
+    web_acl_id          = aws_wafv2_web_acl.main.arn
     default_root_object = "index.html"
 
     aliases = [
         var.domain_name,
         "www.${var.domain_name}",
     ]
-
-    price_class = "PriceClass_100"
 
     custom_error_response {
         error_code         = 404
@@ -44,12 +111,7 @@ resource "aws_cloudfront_distribution" "main" {
         cached_methods         = ["GET", "HEAD"]
         compress               = true
 
-        forwarded_values {
-            query_string = false
-            cookies {
-                forward = "none"
-            }
-        }
+        cache_policy_id        = data.aws_cloudfront_cache_policy.optimized.id
 
         function_association {
             event_type   = "viewer-request"
