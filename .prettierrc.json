@@ -1,16 +1,9 @@
 {
-    "arrowParens": "always",
-    "bracketSameLine": false,
-    "bracketSpacing": true,
-    "semi": true,
+    "embeddedLanguageFormatting": "auto",
     "singleQuote": true,
-    "jsxSingleQuote": true,
-    "quoteProps": "consistent",
-    "trailingComma": "all",
-    "singleAttributePerLine": true,
-    "htmlWhitespaceSensitivity": "ignore",
-    "printWidth": 120,
     "tabWidth": 4,
-    "useTabs": false,
-    "embeddedLanguageFormatting": "auto"
+    "printWidth": 80,
+    "endOfLine": "lf",
+    "plugins": ["prettier-plugin-astro"],
+    "overrides": [{ "files": "*.astro", "options": { "parser": "astro" } }]
 }

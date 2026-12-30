@@ -1,0 +1,72 @@
+---
+import Anchor from '@/components/Anchor.astro';
+import Experience from '@/components/Experience.astro';
+import Footer from '@/components/Footer.astro';
+import Links from '@/components/Links.astro';
+import NameBar from '@/components/NameBar.astro';
+import Nav from '@/components/Nav.astro';
+import PauseButton from '@/components/PauseButton.astro';
+import Projects from '@/components/Projects.astro';
+import Scene from '@/components/Scene.astro';
+import Sidebar from '@/components/Sidebar.astro';
+import { site } from '@/data/site';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base>
+    <div class="mx-auto max-w-[900px] bg-paper shadow-2xl">
+        <header class="print:hidden relative h-[300px] overflow-hidden">
+            <Scene />
+            <PauseButton />
+        </header>
+
+        <div class="print:hidden sticky top-0 z-10 shadow-lg">
+            <Nav />
+        </div>
+
+        <div class="md:grid md:grid-cols-[228px_1fr]">
+            <main class="flex flex-col gap-9 p-5 md:col-start-2">
+                <section id="bio" class="scroll-mt-14">
+                    <NameBar />
+                    <p class="rise mt-5">
+                        I’m currently a founding engineer at{' '}
+                        <Anchor class="link" href={site.felux}>
+                            Felux
+                        </Anchor>
+                        . We are making AI-powered CRM and quoting software for
+                        steel and metals distributors. Most of my days are spent
+                        working with customers and handling our codebase.
+                    </p>
+                    <p class="rise mt-3">
+                        On the side I build and run{' '}
+                        <Anchor class="link" href={site.analog}>
+                            Analog
+                        </Anchor>
+                        , an app for keeping track of the books and manga you
+                        own. Check it out!
+                    </p>
+                    <div class="mt-5">
+                        <Links />
+                    </div>
+                </section>
+
+                <Experience />
+                <Projects />
+            </main>
+
+            <Sidebar />
+        </div>
+
+        <Footer />
+    </div>
+
+    <script>
+        import { openOnScroll } from '@/animation/openings';
+
+        openOnScroll(
+            document.querySelectorAll(
+                '.rise, [data-together], [data-opening]:not([data-together] *)',
+            ),
+        );
+    </script>
+</Base>

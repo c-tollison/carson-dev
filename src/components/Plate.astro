@@ -1,0 +1,45 @@
+---
+interface Props {
+    note?: string;
+}
+
+const { note } = Astro.props;
+---
+
+<div class="plate rise">
+    <div class="name menu-text">
+        <slot />
+    </div>
+    {note && <p class="text-xs font-bold">{note}</p>}
+</div>
+
+<style>
+    /* A small slate tab on a thin line that runs across to the note. */
+    .plate {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #9aa9ae;
+    }
+
+    .name {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        height: 1.75rem;
+        padding: 0 1.6rem 0 0.75rem;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+    .name::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(#2f5d6a, #17343e);
+        clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 100%, 0 100%);
+    }
+</style>

@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+
+import Anchor from '@/components/Anchor.astro';
+import LinkButton from '@/components/LinkButton.astro';
+import Plate from '@/components/Plate.astro';
+import Section from '@/components/Section.astro';
+import { projects } from '@/data/projects';
+---
+
+<Section id="projects" title="Projects">
+    {projects.map((project) => (
+        <article class="not-first-of-type:mt-7">
+            <Plate>
+                <h3>{project.name}</h3>
+            </Plate>
+            <div class="flow-root px-4 pt-3">
+                {project.image && (
+                    <Image
+                        class="rise mb-3 w-full border-2 border-[#aab3aa] sm:float-right sm:mb-2 sm:ml-4 sm:w-64"
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        widths={[256, 384, 512, 768, project.image.src.width]}
+                        sizes="(min-width: 40rem) 16rem, calc(100vw - 4.5rem)"
+                    />
+                )}
+                <p class="rise">{project.description}</p>
+                <p class="rise mt-2">Made with {project.tools.join(', ')}</p>
+                {(project.button || project.links.length > 0) && (
+                    <div class="rise mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                        {project.button && <LinkButton link={project.button} />}
+                        {project.links.map((link) => (
+                            <Anchor class="link" href={link.href}>
+                                {link.label}
+                            </Anchor>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </article>
+    ))}
+</Section>

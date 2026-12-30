@@ -1,0 +1,16 @@
+---
+interface Props {
+    facts: { label: string; value: string }[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="space-y-2">
+    {facts.map((fact) => (
+        <div>
+            <dt class="font-bold text-gold">{fact.label}</dt>
+            <dd>{fact.value}</dd>
+        </div>
+    ))}
+</dl>

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: Verdana, Geneva, "DejaVu Sans", sans-serif;
+    --font-digits: var(--font-michroma);
+
+    --color-paper: #eef0ea;
+    --color-shade: #dfe3db;
+    --color-ink: #1a1d20;
+    --color-chalk: #f5fff8;
+    --color-rust: #9a4a10;
+    --color-moss: #1c6b52;
+    --color-gold: #ffc65a;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        background: #213035;
+        color: var(--color-ink);
+
+        @media print {
+            color-scheme: light;
+            background: none;
+        }
+    }
+
+    body {
+        font-size: 0.875rem;
+        line-height: 1.65;
+
+        @media (width < 40rem) {
+            font-size: 0.9375rem;
+        }
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -20;
+        background: url("../assets/textures/asphalt.png") 0 0 / 512px;
+        image-rendering: pixelated;
+
+        @media print {
+            display: none;
+        }
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 3px;
+    }
+
+    main :focus-visible {
+        outline-color: var(--color-rust);
+    }
+
+    ::selection {
+        background: var(--color-gold);
+        color: var(--color-ink);
+    }
+}
+
+@utility link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+        color: var(--color-rust);
+    }
+}
+
+@utility pixelated {
+    image-rendering: pixelated;
+}
+
+/* A strip of road with a pale curb, like the bottom of the city. */
+@utility street {
+    border-top: 2px solid #f4f0e8;
+    background: url("../assets/textures/asphalt.png") 0 0 / 512px;
+    box-shadow: inset 0 2px 0 #111b1f;
+    image-rendering: pixelated;
+}
+
+/* Fades in while rising into place. See src/animation/openings.ts. Openings
+   are for screens only, or printed pages would come out blank. */
+@utility rise {
+    break-inside: avoid;
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+        animation: rise 0.55s both cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 22px;
+    }
+}
+
+/* Text on menus is light, with a dark outline and loose spacing. */
+@utility menu-text {
+    color: var(--color-chalk);
+    letter-spacing: 0.04em;
+    text-shadow:
+        1px 1px 0 #051a16,
+        -1px 0 0 #051a16,
+        0 -1px 0 #051a16,
+        1px 2px 2px #051a16;
+}

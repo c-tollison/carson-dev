@@ -1,70 +1,36 @@
-# Carson-dev.com
+# carson-dev.com
 
-## Project Overview
+My personal site, [carson-dev.com](https://carson-dev.com). It's a static [Astro](https://astro.build) site styled with Tailwind, hosted on S3 and CloudFront.
 
-[carson-dev.com](https://carson-dev.com) serves as a showcase of my projects and professional experience. This portfolio is built with React/Vite and attempts best practices in cloud infrastructure and continuous deployment.
+## Development
 
-### Key Features
+You need Node 24 and pnpm 12.
 
-- **Modern Stack**: Built with TypeScript, React, and Vite.
-- **Infrastructure as Code**: All AWS infrastructure is managed using Terraform and OpenTofu.
-- **CI/CD**: Utilizes GitHub Actions for automated builds and deployments.
-- **Cloud-Native**: Deployed on AWS, with S3, CloudFront, and Route 53.
+```bash
+pnpm install
 
-## Technology Stack
+# Start the dev server
+pnpm dev
 
-- **Frontend**: React with TypeScript
-- **Build Tool**: Vite
-- **Runtime**: Node.js 20
-- **Infrastructure**: Terraform & OpenTofu
-- **CI/CD**: GitHub Actions
-- **Cloud Provider**: AWS
+# Format and lint, applying safe fixes
+pnpm check
 
-## Getting Started
+# Typecheck and build
+pnpm build
+```
 
-### Prerequisites
+### Where things are
 
-- Node.js 20
-- npm
-- AWS CLI configured with your credentials
-- Terraform or OpenTofu installed
+- `src/data`: the words on the page, such as jobs, projects and links.
+- `src/components`: one file for each part of the page.
+- `src/animation`: the moving city in the header, the energy behind my name, and the opening animations.
+- `scripts/art`: draws the city, the background textures, the pixel logos, the site icons and the link preview.
 
-### Local Development
-
-1. Install dependencies:
-
-    ```
-    npm install
-    ```
-
-2. Run the development server:
-
-    ```
-    npm run dev
-    ```
-
-3. Run linter:
-
-    ```
-    npm run lint
-    ```
-
-4. Build for production:
-
-    ```
-    npm run build
-    ```
+Don't edit the pictures in `src/assets/city`, `src/assets/logos` and `src/assets/textures`, or the PNGs in `public`, by hand. Change the scripts, then run `pnpm art` to redraw them.
 
 ## Deployment
 
-### Automated Deployment
-
-The project uses GitHub Actions for CI/CD. On every push to the `main` branch:
-
-1. The UI is automatically built.
-2. The build artifacts are deployed to AWS S3.
-
-**Note**: The pipeline requires the `AWS_ACCESS_ROLE` environment variable to be set for AWS authentication.
+GitHub Actions deploys to S3 on every push to `main`.
 
 ### Infrastructure Management
 
@@ -85,6 +51,7 @@ To manage infrastructure:
     ```
 
 3. Apply changes:
+
     ```
     tofu apply
     ```

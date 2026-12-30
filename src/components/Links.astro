@@ -1,0 +1,12 @@
+---
+import LinkButton from '@/components/LinkButton.astro';
+import { contacts } from '@/data/links';
+---
+
+<ul class="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label="Links">
+    {contacts.map((link) => (
+        <li class="rise max-sm:last:col-span-2">
+            <LinkButton link={link} />
+        </li>
+    ))}
+</ul>

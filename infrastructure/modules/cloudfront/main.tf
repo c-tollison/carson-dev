@@ -26,14 +26,15 @@ resource "aws_cloudfront_distribution" "main" {
 
     custom_error_response {
         error_code         = 404
-        response_page_path = "/index.html"
-        response_code      = 200
+        response_page_path = "/404.html"
+        response_code      = 404
     }
 
+    # S3 answers 403, not 404, when a file does not exist.
     custom_error_response {
         error_code         = 403
-        response_page_path = "/index.html"
-        response_code      = 200
+        response_page_path = "/404.html"
+        response_code      = 404
     }
 
     default_cache_behavior {
@@ -41,6 +42,7 @@ resource "aws_cloudfront_distribution" "main" {
         viewer_protocol_policy = "redirect-to-https"
         allowed_methods        = ["GET", "HEAD"]
         cached_methods         = ["GET", "HEAD"]
+        compress               = true
 
         forwarded_values {
             query_string = false

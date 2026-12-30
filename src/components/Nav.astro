@@ -1,0 +1,133 @@
+---
+const nav = [
+    { label: 'Bio', href: '#bio' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Projects', href: '#projects' },
+];
+---
+
+<nav class="street flex" aria-label="Main">
+    {nav.map((item) => (
+        <a
+            class="tab menu-text flex-1 py-1.5 text-center max-sm:py-2.5 font-bold"
+            href={item.href}
+        >
+            {item.label}
+        </a>
+    ))}
+</nav>
+
+<style>
+    .tab {
+        position: relative;
+        isolation: isolate;
+    }
+
+    /* The slanted light behind the current item. */
+    .tab::after {
+        content: '';
+        position: absolute;
+        inset: 3px 7%;
+        z-index: -1;
+        background: linear-gradient(90deg, #4b8594, #27505c 60%, transparent);
+        transform: skewX(-22deg) scaleX(0);
+        transform-origin: 0 0;
+        transition: transform 0.22s;
+    }
+
+    /* The gold arrow. */
+    .tab::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 9%;
+        width: 1.15rem;
+        height: 0.75rem;
+        background: linear-gradient(#fff, #ffd27a 45%, #e07a1c);
+        clip-path: polygon(0 0, 100% 50%, 0 100%, 22% 50%);
+        opacity: 0;
+        translate: -0.5rem -50%;
+        transition:
+            opacity 0.15s,
+            translate 0.15s;
+    }
+
+    /* Both follow the pointer, then return to the section being read. */
+    .tab:is(:hover, :focus-visible),
+    nav:not(:has(:hover, :focus-visible)) .tab[aria-current] {
+        &::after {
+            transform: skewX(-22deg);
+        }
+
+        &::before {
+            opacity: 1;
+            translate: 0 -50%;
+        }
+    }
+
+    @media (width < 40rem) {
+        .tab {
+            padding-left: 1.1rem;
+            font-size: min(0.875rem, 4.2vw);
+        }
+
+        .tab::before {
+            left: 8%;
+            width: 0.9rem;
+            height: 0.6rem;
+        }
+    }
+
+    /* Windows high contrast mode hides the light. */
+    @media (forced-colors: active) {
+        .tab[aria-current] {
+            text-decoration: underline;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .tab:hover::before {
+            animation: nudge 0.7s infinite alternate ease-in-out;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tab::before,
+        .tab::after {
+            transition: none;
+        }
+    }
+
+    @keyframes nudge {
+        to {
+            transform: translateX(4px);
+        }
+    }
+</style>
+
+<script>
+    const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.tab')];
+    const sections = tabs.map((tab) => document.querySelector(tab.hash));
+
+    // Marks the last section to pass the upper part of the screen. The end of
+    // the page always counts as the last one.
+    const mark = () => {
+        const line = innerHeight * 0.35;
+        const { scrollHeight } = document.documentElement;
+        const atEnd = scrollY > 0 && scrollY + innerHeight >= scrollHeight - 2;
+        const current = atEnd
+            ? tabs.length - 1
+            : sections.findLastIndex(
+                  (section) =>
+                      section && section.getBoundingClientRect().top <= line,
+              );
+        tabs.forEach((tab, i) => {
+            if (i === Math.max(0, current))
+                tab.setAttribute('aria-current', 'true');
+            else tab.removeAttribute('aria-current');
+        });
+    };
+    mark();
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+</script>

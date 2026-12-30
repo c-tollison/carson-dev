@@ -1,42 +1,37 @@
-name: CI
+name: Deploy
 
 on:
     push:
-        branches:
-            - main
+        branches: [main]
+    workflow_dispatch:
+
+concurrency:
+    group: deploy
+    cancel-in-progress: false
 
 jobs:
-    build:
+    deploy:
         runs-on: ubuntu-latest
         permissions:
             id-token: write
             contents: read
-
         steps:
-            - name: Checkout UI
-              uses: actions/checkout@v6
-
-            - name: Set up Node.js
-              uses: actions/setup-node@v6
+            - uses: actions/checkout@v7
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v7
               with:
-                  node-version: '24.12.0'
-
-            - name: Install dependencies
-              run: npm ci
-
-            - name: Build
-              run: npm run build
-
-            - name: Configure AWS credentials
-              uses: aws-actions/configure-aws-credentials@v6
+                  node-version-file: .tool-versions
+                  cache: pnpm
+            - run: pnpm install --frozen-lockfile
+              env:
+                  HUSKY: 0
+            - run: pnpm check:ci
+            - run: pnpm build
+            - uses: aws-actions/configure-aws-credentials@v6
               with:
                   role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ secrets.AWS_ACCESS_ROLE }}
                   aws-region: ${{ secrets.AWS_REGION }}
-
-            - name: Deploy to S3
-              run: |
-                  aws s3 sync dist/ s3://${{ secrets.AWS_S3_DESTINATION }} --delete
-
-            - name: Invalidate CloudFront cache
-              run: |
-                  aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+            # Names in _astro change with their contents, so browsers can keep them.
+            - run: aws s3 sync dist/_astro/ s3://${{ secrets.AWS_S3_DESTINATION }}/_astro/ --cache-control "public, max-age=31536000, immutable"
+            - run: aws s3 sync dist/ s3://${{ secrets.AWS_S3_DESTINATION }} --delete --exclude "_astro/*" --cache-control "public, max-age=0, must-revalidate"
+            - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"

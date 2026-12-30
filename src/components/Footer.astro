@@ -1,0 +1,29 @@
+---
+import Anchor from '@/components/Anchor.astro';
+import { contacts } from '@/data/links';
+import { site } from '@/data/site';
+---
+
+<footer class="street flex items-center justify-between gap-4 px-5 py-1.5">
+    <p class="menu-text text-xs">
+        {`© ${new Date().getFullYear()} ${site.name}`}
+    </p>
+    <ul class="-mr-1.5 flex gap-1" aria-label="Contact">
+        {contacts.map((contact) => (
+            <li>
+                <Anchor
+                    class="block p-1.5 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0 focus-visible:opacity-100 focus-visible:grayscale-0"
+                    href={contact.href}
+                >
+                    <img
+                        class="pixelated"
+                        src={contact.icon.src}
+                        width={contact.icon.width * 2}
+                        height={contact.icon.height * 2}
+                        alt={contact.label}
+                    />
+                </Anchor>
+            </li>
+        ))}
+    </ul>
+</footer>

@@ -1,0 +1,41 @@
+---
+import Facts from '@/components/Facts.astro';
+import NowPlaying from '@/components/NowPlaying.astro';
+import Window from '@/components/Window.astro';
+import { details, interests } from '@/data/profile';
+---
+
+<aside
+    class="flex flex-col bg-shade p-3.5 md:col-start-1 md:row-start-1"
+    aria-label="More about Carson"
+>
+    <div class="windows flex flex-col gap-3.5" data-together>
+        <NowPlaying />
+        <Window title="Details">
+            <Facts facts={details} />
+        </Window>
+        <Window title="Interests">
+            <Facts facts={interests} />
+        </Window>
+    </div>
+</aside>
+
+<style>
+    /* The windows stay in view while the page scrolls. On screens too short to
+       show them all, they scroll until the last one is in view, then stay. */
+    @media (width >= 48rem) {
+        .windows {
+            position: sticky;
+            bottom: 0.875rem;
+            margin-top: auto;
+        }
+
+        @media (height >= 64rem) {
+            .windows {
+                top: 3.25rem;
+                bottom: auto;
+                margin-top: 0;
+            }
+        }
+    }
+</style>
