@@ -26,7 +26,7 @@ export function openOnScroll(elements: Iterable<Element>) {
                 wait = Math.min(wait + STAGGER, LONGEST_WAIT);
             }
         },
-        { rootMargin: '0px 0px -5%' }
+        { rootMargin: '0px 0px -40px' }
     );
     for (const element of elements) observer.observe(element);
 }
