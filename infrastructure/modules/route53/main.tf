@@ -37,3 +37,12 @@ resource "aws_route53_record" "www_domain" {
         evaluate_target_health = true
     }
 }
+
+# Proves to Google Search Console that I own the domain.
+resource "aws_route53_record" "google_verification" {
+    zone_id = var.route53_zone_id
+    name    = var.domain_name
+    type    = "TXT"
+    ttl     = 300
+    records = ["google-site-verification=hEghy6zTkTL8woZ1Ih6YzHcQdNi7VyWmAYOcEoBVlts"]
+}
