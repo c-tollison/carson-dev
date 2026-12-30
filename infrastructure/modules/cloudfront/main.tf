@@ -42,6 +42,7 @@ resource "aws_cloudfront_distribution" "main" {
         viewer_protocol_policy = "redirect-to-https"
         allowed_methods        = ["GET", "HEAD"]
         cached_methods         = ["GET", "HEAD"]
+        compress               = true
 
         forwarded_values {
             query_string = false
