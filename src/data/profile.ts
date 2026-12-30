@@ -7,7 +7,10 @@ export const details = [
 ];
 
 export const interests = [
-    { label: 'Games', value: 'Final Fantasy, Pokémon and most RPGs' },
-    { label: 'Music', value: 'Deftones, John Summit' },
-    { label: 'Books', value: 'Mistborn, The Poppy War and other high fantasy' },
+    { label: 'Games', value: 'Final Fantasy, Pokémon, OSRS, Risk of Rain' },
+    {
+        label: 'Music',
+        value: 'Deftones, Tiffany Day, Fleshwater, Loathe, Harry Styles',
+    },
+    { label: 'Books', value: 'Mistborn, The Poppy War, Fyodor Dostoevsky' },
 ];
