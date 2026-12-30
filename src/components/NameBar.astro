@@ -14,7 +14,7 @@ import { site } from '@/data/site';
 <style>
     .bar {
         display: grid;
-        grid-template-columns: 46% 1fr;
+        grid-template-columns: 42% 1fr;
         min-height: 3rem;
         overflow: hidden;
         border: 1px solid #10181c;
@@ -38,7 +38,7 @@ import { site } from '@/data/site';
     .role {
         align-self: center;
         padding: 0.25rem 1.5rem 0.25rem 0.5rem;
-        font-size: 0.95rem;
+        font-size: 0.875rem;
         font-weight: 700;
         line-height: 1.3;
         text-align: right;
@@ -52,12 +52,13 @@ import { site } from '@/data/site';
 
         .name {
             padding-left: 0.75rem;
-            font-size: 1rem;
+            font-size: min(1rem, 4.1vw);
         }
 
         .role {
-            padding-right: 1.1rem;
-            font-size: 0.75rem;
+            padding-right: 0.9rem;
+            padding-left: 0;
+            font-size: min(0.75rem, 3.1vw);
         }
     }
 </style>

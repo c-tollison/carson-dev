@@ -27,6 +27,33 @@ const logos = {
             'WWWW......WWWW',
         ],
     },
+    gmail: {
+        colors: {
+            R: '#ea4335',
+            D: '#c5221f',
+            Y: '#fbbc04',
+            B: '#4285f4',
+            G: '#34a853',
+            W: '#ffffff',
+            s: '#d5dcdf',
+        },
+        rows: [
+            '..............',
+            'DDRssssssssRYY',
+            'DDRRssssssRRYY',
+            'BBRRRssssRRRGG',
+            'BBWRRRssRRRWGG',
+            'BBWWRRRRRRWWGG',
+            'BBWWWRRRRWWWGG',
+            'BBWWWWRRWWWWGG',
+            'BBWWWWWWWWWWGG',
+            'BBWWWWWWWWWWGG',
+            'BBWWWWWWWWWWGG',
+            'BBWWWWWWWWWWGG',
+            '..............',
+            '..............',
+        ],
+    },
     github: {
         colors: { W: '#ffffff', k: OUTLINE },
         rows: [

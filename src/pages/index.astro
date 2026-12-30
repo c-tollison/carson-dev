@@ -1,6 +1,7 @@
 ---
 import Experience from '@/components/Experience.astro';
 import Facts from '@/components/Facts.astro';
+import Footer from '@/components/Footer.astro';
 import Links from '@/components/Links.astro';
 import NameBar from '@/components/NameBar.astro';
 import Nav from '@/components/Nav.astro';
@@ -27,14 +28,18 @@ import Base from '@/layouts/Base.astro';
                 <section id="bio" class="scroll-mt-14">
                     <NameBar />
                     <p class="rise mt-5">
-                        Hey, I’m Carson. At Felux I work directly with steel
-                        companies, figure out what they need, and build it. Most
-                        days that’s a mix of AI agents, full-stack work and
-                        talking with customers.
+                        Hey, I’m Carson. I’m currently a founding engineer at
+                        Felux. We are making AI-powered CRM and deal management
+                        software for steel and metals distributors. Most of my
+                        days are spent working with customers and handling our
+                        codebase.
                     </p>
                     <p class="rise mt-3">
                         On the side I build and run Analog, an app for keeping
-                        track of the books and manga you own.
+                        track of the books and manga you own.{' '}
+                        <a class="link" href={site.analog} target="_blank">
+                            Check it out!
+                        </a>
                     </p>
                     <div class="mt-5">
                         <Links />
@@ -60,9 +65,7 @@ import Base from '@/layouts/Base.astro';
             </aside>
         </div>
 
-        <footer class="street menu-text px-5 py-3 text-center">
-            {`© ${new Date().getFullYear()} ${site.name}`}
-        </footer>
+        <Footer />
     </div>
 
     <script>

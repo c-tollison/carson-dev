@@ -9,7 +9,7 @@ const [WIDTH, HEIGHT] = [1200, 630];
 const SCALE = 3;
 const ROAD = H * SCALE;
 const BAR = { x: 60, y: ROAD + 38, width: 1080, height: 104 };
-const NAME_WIDTH = 560;
+const NAME_WIDTH = 490;
 
 const pixels = (file, width) =>
     sharp(file).resize({ width, kernel: 'nearest' });
@@ -59,7 +59,7 @@ const bar = svg(`
 
 const words = svg(`
     <text x="${BAR.x + 32}" y="${middle + 15}" font-size="43" fill="#f5fff8" stroke="#051a16" stroke-width="5" paint-order="stroke">${site.name}</text>
-    <text x="${BAR.x + BAR.width - 44}" y="${middle + 10}" font-size="28" fill="#1a1d20" text-anchor="end">${site.role}</text>
+    <text x="${BAR.x + BAR.width - 44}" y="${middle + 9}" font-size="25" fill="#1a1d20" text-anchor="end">${site.role}</text>
 `);
 
 await sharp({

@@ -1,31 +1,15 @@
 ---
-import analogLogo from '@/assets/logos/analog.png';
-import feluxLogo from '@/assets/logos/felux.png';
-import githubLogo from '@/assets/logos/github.png';
-import linkedinLogo from '@/assets/logos/linkedin.png';
-import { site } from '@/data/site';
-
-const links = [
-    { label: 'GitHub', href: site.github, icon: githubLogo, color: '#3a3a44' },
-    {
-        label: 'LinkedIn',
-        href: site.linkedin,
-        icon: linkedinLogo,
-        color: '#1f5f9e',
-    },
-    { label: 'Felux', href: site.felux, icon: feluxLogo, color: '#0f1512' },
-    { label: 'Analog', href: site.analog, icon: analogLogo, color: '#5b3a29' },
-];
+import { links } from '@/data/links';
 ---
 
-<ul class="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Links">
+<ul class="grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label="Links">
     {links.map((link) => (
-        <li class="rise">
+        <li class="rise max-sm:last:col-span-2">
             <a
                 class="button flex h-11 items-center justify-center gap-2 border-2 border-t-white/50 border-r-black/50 border-b-black/50 border-l-white/50 font-digits text-[11px] text-chalk leading-none"
                 style={`background:${link.color}`}
                 href={link.href}
-                target="_blank"
+                target={link.href.startsWith('http') ? '_blank' : undefined}
             >
                 <img
                     class="pixelated"
