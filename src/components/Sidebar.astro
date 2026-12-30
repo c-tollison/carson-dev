@@ -1,5 +1,6 @@
 ---
 import Facts from '@/components/Facts.astro';
+import NowPlaying from '@/components/NowPlaying.astro';
 import Window from '@/components/Window.astro';
 import { details, interests } from '@/data/profile';
 ---
@@ -9,6 +10,7 @@ import { details, interests } from '@/data/profile';
     aria-label="More about Carson"
 >
     <div class="windows flex flex-col gap-3.5">
+        <NowPlaying />
         <Window title="Details">
             <Facts facts={details} />
         </Window>
