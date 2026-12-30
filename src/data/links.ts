@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 import analogLogo from '@/assets/logos/analog.png';
 import feluxLogo from '@/assets/logos/felux.png';
 import githubLogo from '@/assets/logos/github.png';
@@ -5,8 +7,15 @@ import gmailLogo from '@/assets/logos/gmail.png';
 import linkedinLogo from '@/assets/logos/linkedin.png';
 import { site } from '@/data/site';
 
-/** Ways to reach me. These are also in the footer. */
-export const contacts = [
+export interface ButtonLink {
+    label: string;
+    href: string;
+    icon: ImageMetadata;
+    color: string;
+}
+
+/** Ways to reach me, shown under the bio and in the footer. */
+export const contacts: ButtonLink[] = [
     {
         label: 'Email',
         href: `mailto:${site.email}`,
@@ -22,8 +31,16 @@ export const contacts = [
     { label: 'GitHub', href: site.github, icon: githubLogo, color: '#3a3a44' },
 ];
 
-export const links = [
-    ...contacts,
-    { label: 'Felux', href: site.felux, icon: feluxLogo, color: '#0f1512' },
-    { label: 'Analog', href: site.analog, icon: analogLogo, color: '#5b3a29' },
-];
+export const felux: ButtonLink = {
+    label: 'Felux',
+    href: site.felux,
+    icon: feluxLogo,
+    color: '#0f1512',
+};
+
+export const analog: ButtonLink = {
+    label: 'Analog',
+    href: site.analog,
+    icon: analogLogo,
+    color: '#5b3a29',
+};

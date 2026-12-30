@@ -1,62 +1,12 @@
 ---
-import { links } from '@/data/links';
+import LinkButton from '@/components/LinkButton.astro';
+import { contacts } from '@/data/links';
 ---
 
-<ul class="grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label="Links">
-    {links.map((link) => (
+<ul class="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label="Links">
+    {contacts.map((link) => (
         <li class="rise max-sm:last:col-span-2">
-            <a
-                class="button flex h-11 items-center justify-center gap-2 border-2 border-t-white/50 border-r-black/50 border-b-black/50 border-l-white/50 font-digits text-[11px] text-chalk leading-none"
-                style={`background:${link.color}`}
-                href={link.href}
-                target={link.href.startsWith('http') ? '_blank' : undefined}
-            >
-                <img
-                    class="pixelated"
-                    src={link.icon.src}
-                    width={link.icon.width * 2}
-                    height={link.icon.height * 2}
-                    alt=""
-                />
-                {link.label}
-            </a>
+            <LinkButton link={link} />
         </li>
     ))}
 </ul>
-
-<style>
-    /* On hover, a glint crosses the button and it steps to the right. */
-    .button {
-        position: relative;
-        overflow: hidden;
-        transition: translate 0.15s;
-    }
-
-    .button::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            100deg,
-            transparent 35%,
-            #ffffff73 50%,
-            transparent 65%
-        );
-        translate: -110% 0;
-    }
-
-    .button:is(:hover, :focus-visible) {
-        filter: brightness(1.12);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .button:is(:hover, :focus-visible) {
-            translate: 3px 0;
-
-            &::after {
-                translate: 110% 0;
-                transition: translate 0.45s;
-            }
-        }
-    }
-</style>

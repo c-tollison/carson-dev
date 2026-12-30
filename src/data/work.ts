@@ -1,11 +1,11 @@
-import { site } from '@/data/site';
+import { type ButtonLink, felux } from '@/data/links';
 
 interface Job {
     company: string;
     role: string;
     dates: string;
     points: string[];
-    url?: string;
+    button?: ButtonLink;
 }
 
 export const jobs: Job[] = [
@@ -13,7 +13,7 @@ export const jobs: Job[] = [
         company: 'Felux',
         role: 'Founding Software Engineer',
         dates: 'Aug 2025 to now',
-        url: site.felux,
+        button: felux,
         points: [
             'Led the ground-up rebuild of an AI-powered CRM and deal management platform (TypeScript, Vue, Hono, Postgres, AWS), going from first commit to production in under four months, now live with three steel companies.',
             'Work directly with customer sales teams to learn how they quote, then design, ship and support the fix, including Outlook integration, a daily follow-up board and per-company rules for matching steel products.',

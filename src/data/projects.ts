@@ -1,13 +1,15 @@
 import type { ImageMetadata } from 'astro';
 
-import analog from '@/assets/analog.webp';
+import analogShelf from '@/assets/analog.webp';
 import bidforge from '@/assets/bidforge.webp';
+import { analog, type ButtonLink } from '@/data/links';
 import { site } from '@/data/site';
 
 interface Project {
     name: string;
     description: string;
     tools: string[];
+    button?: ButtonLink;
     links: { label: string; href: string }[];
     image?: { src: ImageMetadata; alt: string };
 }
@@ -18,15 +20,15 @@ export const projects: Project[] = [
         description:
             'Track the books and manga you own from anywhere. I built it because I could never remember which volumes of a long-running manga I had when I was at the store. It’s full stack and runs on my own server. It’s a lot to maintain, but it’s been a great way to learn what it takes to keep things secure these days. I’m improving the architecture and features every day. Anyone can sign up, and it’s free.',
         tools: ['Vue', 'Hono', 'PostgreSQL', 'Drizzle', 'Docker'],
+        button: analog,
         links: [
-            { label: 'Open Analog', href: site.analog },
             {
                 label: 'View the code',
                 href: `${site.github}/analog`,
             },
         ],
         image: {
-            src: analog,
+            src: analogShelf,
             alt: 'An Analog shelf with the covers of ten books, including The Hobbit, Eragon and Mistborn',
         },
     },

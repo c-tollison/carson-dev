@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
+import LinkButton from '@/components/LinkButton.astro';
 import Plate from '@/components/Plate.astro';
 import Section from '@/components/Section.astro';
 import { projects } from '@/data/projects';
@@ -22,14 +23,15 @@ import { projects } from '@/data/projects';
                 )}
                 <p class="rise">{project.description}</p>
                 <p class="rise mt-2">Made with {project.tools.join(', ')}</p>
-                {project.links.length > 0 && (
-                    <p class="rise mt-2 flex flex-wrap gap-x-5">
+                {(project.button || project.links.length > 0) && (
+                    <div class="rise mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                        {project.button && <LinkButton link={project.button} />}
                         {project.links.map((link) => (
                             <a class="link" href={link.href} target="_blank">
                                 {link.label}
                             </a>
                         ))}
-                    </p>
+                    </div>
                 )}
             </div>
         </article>

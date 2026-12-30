@@ -28,18 +28,22 @@ import Base from '@/layouts/Base.astro';
                 <section id="bio" class="scroll-mt-14">
                     <NameBar />
                     <p class="rise mt-5">
-                        Hey, I’m Carson. I’m currently a founding engineer at
-                        Felux. We are making AI-powered CRM and deal management
+                        Hey, I’m Carson. I’m currently a founding engineer at{' '}
+                        <a class="link" href={site.felux} target="_blank">
+                            Felux
+                        </a>
+                        . We are making AI-powered CRM and deal management
                         software for steel and metals distributors. Most of my
                         days are spent working with customers and handling our
                         codebase.
                     </p>
                     <p class="rise mt-3">
-                        On the side I build and run Analog, an app for keeping
-                        track of the books and manga you own.{' '}
+                        On the side I build and run{' '}
                         <a class="link" href={site.analog} target="_blank">
-                            Check it out!
+                            Analog
                         </a>
+                        , an app for keeping track of the books and manga you
+                        own. Check it out!
                     </p>
                     <div class="mt-5">
                         <Links />
