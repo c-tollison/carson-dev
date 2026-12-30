@@ -7,11 +7,33 @@ import { site } from '@/data/site';
 
 interface Props {
     title?: string;
+    /** Keeps the page out of search results. */
+    unlisted?: boolean;
 }
 
-const { title = site.title } = Astro.props;
+const { title = site.title, unlisted = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
+
+// Tells search engines who the page is about.
+const person = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url,
+    mainEntity: {
+        '@type': 'Person',
+        name: site.name,
+        jobTitle: 'Founding Software Engineer',
+        description: site.description,
+        url,
+        worksFor: { '@type': 'Organization', name: 'Felux', url: site.felux },
+        alumniOf: {
+            '@type': 'CollegeOrUniversity',
+            name: 'Clemson University',
+        },
+        sameAs: [site.linkedin, site.github],
+    },
+};
 ---
 
 <!doctype html>
@@ -22,14 +44,33 @@ const ogImage = new URL('/og-image.png', Astro.site);
         <title>{title}</title>
         <meta name="description" content={site.description} />
         <meta name="theme-color" content="#213035" />
-        <link rel="canonical" href={url} />
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {unlisted ? (
+            <meta name="robots" content="noindex" />
+        ) : (
+            <>
+                <link rel="canonical" href={url} />
+                <script
+                    is:inline
+                    type="application/ld+json"
+                    set:html={JSON.stringify(person)}
+                />
+            </>
+        )}
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
         <meta property="og:url" content={url} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={site.description} />
         <meta property="og:image" content={ogImage} />
-        <meta property="og:image:alt" content={site.name} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content={`${site.name}, ${site.role}, under a green neon pixel art city`}
+        />
         <meta name="twitter:card" content="summary_large_image" />
         <Font cssVariable="--font-michroma" preload />
     </head>

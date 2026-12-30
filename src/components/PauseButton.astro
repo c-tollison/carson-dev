@@ -1,0 +1,38 @@
+{/* Stops the moving pictures. Stays hidden when nothing is moving. */}
+<button
+    class="absolute right-2 bottom-3 grid size-8 place-items-center border-2 border-t-white/50 border-r-black/50 border-b-black/50 border-l-white/50 bg-[#17343e] text-chalk hover:bg-[#27505c]"
+    type="button"
+    aria-label="Pause animations"
+    hidden
+    data-pause
+>
+    <svg
+        class="size-3"
+        viewBox="0 0 6 6"
+        fill="currentColor"
+        aria-hidden="true"
+    >
+        <path d="M0 0h2v6H0zM4 0h2v6H4z"></path>
+    </svg>
+</button>
+
+<script>
+    import { togglePause } from '@/animation/loop';
+
+    const PAUSE = 'M0 0h2v6H0zM4 0h2v6H4z';
+    const PLAY = 'M1 0h1v1h1v1h1v1h1v1H4v1H3v1H1z';
+
+    const button = document.querySelector<HTMLButtonElement>('[data-pause]');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (button && !still) {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            const paused = togglePause();
+            button.ariaLabel = paused ? 'Play animations' : 'Pause animations';
+            button
+                .querySelector('path')
+                ?.setAttribute('d', paused ? PLAY : PAUSE);
+        });
+    }
+</script>

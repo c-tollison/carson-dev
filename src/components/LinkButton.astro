@@ -1,4 +1,5 @@
 ---
+import Anchor from '@/components/Anchor.astro';
 import type { ButtonLink } from '@/data/links';
 
 interface Props {
@@ -8,11 +9,10 @@ interface Props {
 const { link } = Astro.props;
 ---
 
-<a
-    class="button flex h-11 items-center justify-center gap-2 border-2 border-t-white/50 border-r-black/50 border-b-black/50 border-l-white/50 px-5 font-digits text-[11px] text-chalk leading-none"
+<Anchor
+    class="button flex min-h-11 items-center justify-center gap-2 border-2 border-t-white/50 border-r-black/50 border-b-black/50 border-l-white/50 px-5 font-digits text-[11px] text-chalk leading-none"
     style={`background:${link.color}`}
     href={link.href}
-    target={link.href.startsWith('http') ? '_blank' : undefined}
 >
     <img
         class="pixelated"
@@ -22,7 +22,7 @@ const { link } = Astro.props;
         alt=""
     />
     {link.label}
-</a>
+</Anchor>
 
 <style>
     /* On hover, a glint crosses the button and it steps to the right. */

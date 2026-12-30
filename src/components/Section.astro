@@ -49,7 +49,7 @@ const { title, id } = Astro.props;
         background: linear-gradient(90deg, #d7eef2, transparent 80%);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
+    @media screen and (prefers-reduced-motion: no-preference) {
         .header {
             animation: slide-in 0.5s both cubic-bezier(0.2, 0.8, 0.3, 1);
         }

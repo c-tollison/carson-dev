@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
+import Anchor from '@/components/Anchor.astro';
 import LinkButton from '@/components/LinkButton.astro';
 import Plate from '@/components/Plate.astro';
 import Section from '@/components/Section.astro';
@@ -19,6 +20,8 @@ import { projects } from '@/data/projects';
                         class="rise mb-3 w-full border-2 border-[#aab3aa] sm:float-right sm:mb-2 sm:ml-4 sm:w-64"
                         src={project.image.src}
                         alt={project.image.alt}
+                        widths={[256, 384, 512, 768, project.image.src.width]}
+                        sizes="(min-width: 40rem) 16rem, calc(100vw - 4.5rem)"
                     />
                 )}
                 <p class="rise">{project.description}</p>
@@ -27,9 +30,9 @@ import { projects } from '@/data/projects';
                     <div class="rise mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
                         {project.button && <LinkButton link={project.button} />}
                         {project.links.map((link) => (
-                            <a class="link" href={link.href} target="_blank">
+                            <Anchor class="link" href={link.href}>
                                 {link.label}
-                            </a>
+                            </Anchor>
                         ))}
                     </div>
                 )}

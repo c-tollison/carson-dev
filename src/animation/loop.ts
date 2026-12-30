@@ -1,3 +1,11 @@
+let paused = false;
+
+/** Stops or restarts every animation. Returns true if they are now stopped. */
+export function togglePause() {
+    paused = !paused;
+    return paused;
+}
+
 /** Calls `draw` with the time played so far, while the canvas is on screen. */
 export function playWhileVisible(
     canvas: HTMLCanvasElement,
@@ -10,7 +18,7 @@ export function playWhileVisible(
     const loop = (now: number) => {
         if (!visible) return;
         const passed = now - last;
-        if (passed >= 1000 / fps) {
+        if (!paused && passed >= 1000 / fps) {
             clock += Math.min(passed, 100);
             last = now;
             draw(clock);

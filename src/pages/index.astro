@@ -1,10 +1,12 @@
 ---
+import Anchor from '@/components/Anchor.astro';
 import Experience from '@/components/Experience.astro';
 import Facts from '@/components/Facts.astro';
 import Footer from '@/components/Footer.astro';
 import Links from '@/components/Links.astro';
 import NameBar from '@/components/NameBar.astro';
 import Nav from '@/components/Nav.astro';
+import PauseButton from '@/components/PauseButton.astro';
 import Projects from '@/components/Projects.astro';
 import Scene from '@/components/Scene.astro';
 import Window from '@/components/Window.astro';
@@ -15,11 +17,12 @@ import Base from '@/layouts/Base.astro';
 
 <Base>
     <div class="mx-auto max-w-[900px] bg-paper shadow-2xl">
-        <header class="relative h-[300px] overflow-hidden">
+        <header class="print:hidden relative h-[300px] overflow-hidden">
             <Scene />
+            <PauseButton />
         </header>
 
-        <div class="sticky top-0 z-10 shadow-lg">
+        <div class="print:hidden sticky top-0 z-10 shadow-lg">
             <Nav />
         </div>
 
@@ -29,9 +32,9 @@ import Base from '@/layouts/Base.astro';
                     <NameBar />
                     <p class="rise mt-5">
                         Hey, I’m Carson. I’m currently a founding engineer at{' '}
-                        <a class="link" href={site.felux} target="_blank">
+                        <Anchor class="link" href={site.felux}>
                             Felux
-                        </a>
+                        </Anchor>
                         . We are making AI-powered CRM and deal management
                         software for steel and metals distributors. Most of my
                         days are spent working with customers and handling our
@@ -39,9 +42,9 @@ import Base from '@/layouts/Base.astro';
                     </p>
                     <p class="rise mt-3">
                         On the side I build and run{' '}
-                        <a class="link" href={site.analog} target="_blank">
+                        <Anchor class="link" href={site.analog}>
                             Analog
-                        </a>
+                        </Anchor>
                         , an app for keeping track of the books and manga you
                         own. Check it out!
                     </p>

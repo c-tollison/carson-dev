@@ -9,7 +9,7 @@ const nav = [
 <nav class="street flex" aria-label="Main">
     {nav.map((item) => (
         <a
-            class="tab menu-text flex-1 py-1.5 text-center font-bold"
+            class="tab menu-text flex-1 py-1.5 text-center max-sm:py-2.5 font-bold"
             href={item.href}
         >
             {item.label}
@@ -68,12 +68,20 @@ const nav = [
     @media (width < 40rem) {
         .tab {
             padding-left: 1.1rem;
+            font-size: min(0.875rem, 4.2vw);
         }
 
         .tab::before {
             left: 8%;
             width: 0.9rem;
             height: 0.6rem;
+        }
+    }
+
+    /* Windows high contrast mode hides the light. */
+    @media (forced-colors: active) {
+        .tab[aria-current] {
+            text-decoration: underline;
         }
     }
 

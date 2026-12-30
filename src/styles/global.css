@@ -18,11 +18,20 @@
         color-scheme: dark;
         background: #213035;
         color: var(--color-ink);
+
+        @media print {
+            color-scheme: light;
+            background: none;
+        }
     }
 
     body {
         font-size: 0.875rem;
         line-height: 1.65;
+
+        @media (width < 40rem) {
+            font-size: 0.9375rem;
+        }
     }
 
     body::before {
@@ -32,6 +41,10 @@
         z-index: -20;
         background: url("../assets/textures/asphalt.png") 0 0 / 512px;
         image-rendering: pixelated;
+
+        @media print {
+            display: none;
+        }
     }
 
     :focus-visible {
@@ -71,9 +84,12 @@
     image-rendering: pixelated;
 }
 
-/* Fades in while rising into place. See src/animation/openings.ts. */
+/* Fades in while rising into place. See src/animation/openings.ts. Openings
+   are for screens only, or printed pages would come out blank. */
 @utility rise {
-    @media (prefers-reduced-motion: no-preference) {
+    break-inside: avoid;
+
+    @media screen and (prefers-reduced-motion: no-preference) {
         animation: rise 0.55s both cubic-bezier(0.2, 0.7, 0.3, 1);
     }
 }

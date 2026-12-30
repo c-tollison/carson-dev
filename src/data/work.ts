@@ -15,7 +15,7 @@ export const jobs: Job[] = [
         dates: 'Aug 2025 to now',
         button: felux,
         points: [
-            'Led the ground-up rebuild of an AI-powered CRM and deal management platform (TypeScript, Vue, Hono, Postgres, AWS), going from first commit to production in under four months, now live with three steel companies.',
+            'Led the ground-up rebuild of an AI-powered CRM and deal management platform (TypeScript, Vue, Hono, Postgres, AWS), going from first commit to production in under four months, now live with multiple steel companies.',
             'Work directly with customer sales teams to learn how they quote, then design, ship and support the fix, including Outlook integration, a daily follow-up board and per-company rules for matching steel products.',
             'Built an AI pipeline that turns email threads, PDFs and spreadsheets into structured quotes and purchase orders with 98% accuracy. It has processed 200K+ emails and saves each rep 1 to 2 hours of manual entry per day.',
             'Cut AI cost per email by about 40% and response time by about 35% by benchmarking eight models and redesigning the output format, and added a low-cost screening step that filters out most irrelevant email.',
